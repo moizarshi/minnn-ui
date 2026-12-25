@@ -240,7 +240,7 @@ These come along by themselves when a component needs them.
 
 ## Web interactions
 
-Three free GSAP interactions for marketing sites, each in React, Vue and plain HTML, in [`web-interactions`](./web-interactions).
+3 free GSAP interactions for marketing sites, each in React, Vue and plain HTML, in [`web-interactions`](./web-interactions).
 
 <!-- web:start -->
 <table>
