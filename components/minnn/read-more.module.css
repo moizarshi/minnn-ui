@@ -1,0 +1,6 @@
+.root { display: grid; justify-items: start; gap: var(--mn-2); min-width: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.text { width: 100%; max-height: calc(var(--lines) * var(--mn-line-body)); overflow: hidden; color: var(--mn-muted); text-wrap: pretty; overflow-wrap: anywhere; }
+.text[data-open] { max-height: none; }
+/* The last line fades, so it is plain that there is more */
+.text[data-cut] { mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.root .button { color: var(--mn-muted); }

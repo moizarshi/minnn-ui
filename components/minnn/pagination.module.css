@@ -1,0 +1,9 @@
+.root { position: relative; isolation: isolate; display: inline-flex; max-width: 100%; font-variant-numeric: tabular-nums; }
+.root > button[aria-current] { background: none; box-shadow: none; color: var(--mn-text); }
+/* One square for every page: it glides to the next, or holds still while the numbers slide under it */
+.mark { position: absolute; top: 0; left: var(--mn-h-sm); z-index: -1; width: var(--mn-h-sm); height: var(--mn-h-sm); border-radius: var(--mn-r-control, 12px); background: var(--mn-raised); box-shadow: var(--mn-lift); translate: calc(var(--at) * 100%) 0; transition: translate 320ms var(--mn-ease); pointer-events: none; }
+.face { display: block; }
+.root > button[aria-disabled] { background: none; color: var(--mn-faint); scale: 1; cursor: not-allowed; }
+.gap { display: grid; place-items: center; width: var(--mn-h-sm); height: var(--mn-h-sm); color: var(--mn-subtle); }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+@media (forced-colors: active) { .mark { border: 2px solid Highlight; } }

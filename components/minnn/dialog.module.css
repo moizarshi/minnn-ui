@@ -1,0 +1,37 @@
+.dialog {
+  width: min(440px, calc(100vw - var(--mn-8)));
+  max-width: none;
+  max-height: calc(100dvh - var(--mn-8));
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--mn-r-panel);
+  background: var(--mn-raised);
+  box-shadow: var(--mn-float);
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity var(--mn-fast) var(--mn-ease), translate var(--mn-base) var(--mn-ease), overlay var(--mn-fast) allow-discrete, display var(--mn-fast) allow-discrete;
+}
+/* `none` when settled, so a menu or a popover inside can still place itself against the window */
+.dialog[open] { opacity: 1; translate: none; }
+@starting-style { .dialog[open] { opacity: 0; translate: 0 8px; } }
+.dialog::backdrop { background: rgb(6 16 12 / 0.4); opacity: 0; transition: opacity var(--mn-base) var(--mn-ease), overlay var(--mn-base) allow-discrete, display var(--mn-base) allow-discrete; }
+.dialog[open]::backdrop { opacity: 1; }
+@starting-style { .dialog[open]::backdrop { opacity: 0; } }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+
+.inside { padding: var(--mn-5); }
+.head { display: flex; align-items: flex-start; gap: var(--mn-4); }
+.title { flex: 1; min-width: 0; margin: 0; font: 600 var(--mn-text-title) / var(--mn-line-title) var(--mn-font); letter-spacing: inherit; text-wrap: balance; }
+.close { margin: calc(var(--mn-1) * -1) calc(var(--mn-1) * -1) calc(var(--mn-1) * -1) 0; }
+.text { margin: var(--mn-1) 0 0; color: var(--mn-muted); text-wrap: pretty; }
+.body { margin-top: var(--mn-5); }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--mn-2); margin-top: var(--mn-6); }
+@media (prefers-reduced-motion: reduce) { .dialog { translate: none; } }
+@media (forced-colors: active) { .dialog { border: 1px solid ButtonText; } }

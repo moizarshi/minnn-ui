@@ -1,0 +1,138 @@
+.button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  margin: 0;
+  border: 0;
+  border-radius: var(--mn-r-control);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--mn-fast) var(--mn-ease),
+    color var(--mn-fast) var(--mn-ease),
+    scale var(--mn-base) var(--mn-ease-spring),
+    box-shadow var(--mn-fast) var(--mn-ease);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: 2px;
+}
+
+/* Down is quick, the release springs back */
+.button:active:not(:disabled, [data-loading]) {
+  scale: 0.97;
+  transition-duration: var(--mn-fast), var(--mn-fast), 80ms;
+}
+
+/* Sizes */
+.sm { height: var(--mn-h-sm); padding: 0 var(--mn-3); }
+.md { height: var(--mn-h-md); padding: 0 var(--mn-4); }
+.lg { height: var(--mn-h-lg); padding: 0 var(--mn-5); }
+
+.icon { padding: 0; aspect-ratio: 1; }
+
+/* Variants: one flat colour each */
+.primary {
+  background: var(--mn-primary);
+  box-shadow: var(--mn-cap);
+  color: var(--mn-on-primary);
+}
+.secondary,
+.danger {
+  --seam: -1px;
+  background: var(--mn-control);
+  box-shadow: var(--mn-control-edge);
+  color: var(--mn-text);
+}
+.danger { color: var(--mn-danger); }
+.ghost { background: transparent; color: var(--mn-muted); }
+/* For the last step, when there is no way back */
+.danger-solid { background: var(--mn-danger-fill); box-shadow: var(--mn-cap); color: #ffffff; }
+.link {
+  height: auto;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--mn-text);
+  text-decoration: underline 1px var(--mn-faint);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--mn-fast) var(--mn-ease);
+}
+
+@media (hover: hover) {
+  .primary:hover { background-color: var(--mn-primary-hover); }
+  .secondary:hover { background-color: var(--mn-control-hover); }
+  .danger:hover { background-color: color-mix(in srgb, var(--mn-danger) 10%, var(--mn-control)); }
+  .danger-solid:hover { background-color: color-mix(in srgb, var(--mn-danger-fill), #000 10%); }
+  .link:hover { text-decoration-color: currentColor; }
+  .ghost:hover { background-color: var(--mn-sunken); color: var(--mn-text); }
+}
+
+/* Pressed sinks one step darker */
+.primary:active { background-color: color-mix(in srgb, var(--mn-primary), #000 14%); box-shadow: var(--mn-cap-down); }
+.secondary:active { background-color: color-mix(in srgb, var(--mn-control), #000 8%); }
+.danger:active { background-color: color-mix(in srgb, var(--mn-danger) 16%, var(--mn-control)); }
+.danger-solid:active { background-color: color-mix(in srgb, var(--mn-danger-fill), #000 20%); box-shadow: var(--mn-cap-down); }
+.ghost:active { background-color: var(--mn-sunken); color: var(--mn-text); }
+
+.button:disabled {
+  background: var(--mn-sunken);
+  box-shadow: none;
+  color: var(--mn-subtle);
+  cursor: not-allowed;
+}
+.link:disabled,
+.ghost:disabled { background: transparent; }
+
+.button[data-loading] { cursor: progress; }
+
+/* Label and spinner share one cell, so loading never changes the width */
+.label,
+.spinner {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--mn-base) var(--mn-ease),
+    scale var(--mn-base) var(--mn-ease),
+    filter var(--mn-base) var(--mn-ease);
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-2);
+}
+.label svg {
+  width: var(--mn-icon);
+  height: var(--mn-icon);
+  stroke-width: var(--mn-icon-stroke);
+  flex: none;
+}
+
+.spinner { display: grid; opacity: 0; scale: 0.6; }
+.spinner svg {
+  width: var(--mn-icon);
+  height: var(--mn-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.spinner circle { opacity: 0.25; }
+
+[data-loading] > .label { opacity: 0; scale: 0.96; filter: blur(4px); }
+[data-loading] > .spinner { opacity: 1; scale: 1; }
+[data-loading] > .spinner svg { animation: spin 700ms linear infinite; }
+
+@keyframes spin { to { rotate: 1turn; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled, [data-loading]) { scale: 1; }
+  [data-loading] > .spinner svg { animation-duration: 2s; }
+}
+
+.label svg * { vector-effect: non-scaling-stroke; }

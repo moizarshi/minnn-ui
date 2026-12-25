@@ -1,0 +1,10 @@
+.none { margin: 0; color: var(--mn-subtle); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); text-align: center; }
+.time { display: grid; gap: var(--mn-1); width: 72px; color: var(--mn-muted); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time[data-over] { color: var(--mn-danger); }
+/* Empties from the right as the days go */
+.track { height: 4px; border-radius: var(--mn-r-full); overflow: hidden; background: var(--mn-track); }
+.time[data-over] .track { background: var(--mn-hatch); }
+.track > span { display: block; height: 100%; border-radius: inherit; background: var(--mn-accent); transform-origin: 0 0; transition: scale var(--mn-slow) var(--mn-ease); }
+.resend { width: 80px; }
+.off { color: var(--mn-subtle); }
+@media (forced-colors: active) { .track { border: 1px solid CanvasText; } .track > span { background: Highlight; } }

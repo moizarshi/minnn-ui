@@ -1,0 +1,12 @@
+.tag { display: inline-flex; align-items: center; gap: var(--mn-1); max-width: 100%; height: 24px; padding: 0 var(--mn-2); box-sizing: border-box; border-radius: var(--mn-r-inner); background: color-mix(in oklab, var(--tone) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone) 16%, transparent); color: color-mix(in oklab, var(--tone) 56%, var(--mn-text)); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); vertical-align: middle; white-space: nowrap; }
+.tag svg { flex: none; width: var(--mn-icon); height: var(--mn-icon); stroke-width: var(--mn-icon-stroke); }
+.grey { background: var(--mn-control); box-shadow: inset 0 0 0 1px var(--mn-line); color: var(--mn-muted); }
+.green { --tone: oklch(58% 0.15 148); }
+.blue { --tone: oklch(58% 0.16 258); }
+.purple { --tone: oklch(58% 0.17 296); }
+.pink { --tone: oklch(60% 0.17 352); }
+.amber { --tone: oklch(68% 0.14 78); }
+.teal { --tone: oklch(62% 0.11 205); }
+.chip { padding-left: var(--mn-1); border-radius: var(--mn-r-full); background: none; box-shadow: inset 0 0 0 1px var(--mn-line); color: var(--mn-text); }
+.chip > [role="img"] { --size: 16px; }
+@media (forced-colors: active) { .tag { border: 1px solid ButtonText; } }

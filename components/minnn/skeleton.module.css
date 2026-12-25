@@ -1,0 +1,22 @@
+.skeleton {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: var(--mn-r-inner);
+  background: linear-gradient(110deg, transparent 30%, var(--mn-bone-light) 50%, transparent 70%) calc(0px - var(--at, 0px)) 0 / 960px 100% repeat-x var(--mn-bone);
+  /* It waits a moment before it shows, so a quick load never flashes grey */
+  animation: sweep 2.4s linear infinite, appear var(--mn-base) var(--mn-ease) 120ms backwards;
+}
+/* 12px of grey in a 20px line, so nothing moves when the words arrive */
+.line { height: 12px; margin: var(--mn-1) 0; border-radius: var(--mn-r-full); }
+.round { border-radius: var(--mn-r-full); }
+.content { display: block; min-width: 0; }
+/* A picture or avatar fills its place exactly, without the gap a line of text leaves below it */
+.box { display: grid; }
+.settle { animation: settle var(--mn-slow) var(--mn-ease); }
+
+@keyframes sweep { to { background-position-x: calc(960px - var(--at, 0px)); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { .skeleton { background: var(--mn-bone); animation: none; } .settle { animation: none; } }
+@media (forced-colors: active) { .skeleton { border: 1px solid GrayText; } }

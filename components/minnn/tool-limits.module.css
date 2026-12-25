@@ -1,0 +1,20 @@
+.root { display: grid; min-width: 0; margin: calc(var(--mn-2) * -1); padding: 0; list-style: none; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.root > li { --side: var(--mn-data-1); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--mn-3); padding: var(--mn-2); border-radius: var(--mn-r-card); transition: background-color var(--mn-fast) var(--mn-ease); }
+@media (hover: hover) { .root > li:hover { background: var(--mn-control); } }
+.root > [data-state="short"] { --side: var(--mn-data-3); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.left { color: var(--mn-subtle); font-variant-numeric: tabular-nums; }
+.left > span { color: var(--mn-text); }
+.bar, .about { grid-column: 1 / -1; }
+/* What is used up is only lines, what is left is solid */
+.bar { position: relative; height: 8px; margin: var(--mn-1) 0; overflow: hidden; border-radius: 4px; background: var(--mn-hatch); box-shadow: inset 0 0 0 1px var(--mn-line-strong); color: var(--mn-faint); }
+.bar > span { display: block; width: calc(var(--left) * 100%); height: 100%; border-radius: inherit; background: var(--side); transition: width var(--mn-slow) var(--mn-ease), background-color var(--mn-base) var(--mn-ease); }
+/* A fine cut between the quarters. The ends stay whole */
+.bar::after { --cut: linear-gradient(var(--mn-ground, var(--mn-surface)) 0 0); content: ""; position: absolute; inset: 0; background: var(--cut) 25% 0, var(--cut) 50% 0, var(--cut) 75% 0; background-repeat: no-repeat; background-size: 1px 100%; }
+/* None left, so the lines turn red */
+.root > [data-state="out"] .bar { background: var(--mn-hatch), color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 48%, transparent); color: var(--mn-danger); }
+.left, .about { transition: color var(--mn-base) var(--mn-ease); }
+.about { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); font-variant-numeric: tabular-nums; }
+.root > [data-state="short"] .about { color: var(--mn-warning); }
+.root > [data-state="out"] .left { color: var(--mn-danger); }
+@media (forced-colors: active) { .bar { border: 1px solid CanvasText; } .bar > span { background: Highlight; } }

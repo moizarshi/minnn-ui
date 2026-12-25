@@ -1,0 +1,9 @@
+.root { display: grid; gap: var(--mn-1); min-width: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); overflow-wrap: anywhere; }
+.body { min-width: 0; }
+.body p { margin: 0; text-wrap: pretty; }
+.body p + p { margin-top: var(--mn-3); }
+.person { justify-items: end; }
+.person .body { max-width: min(85%, 480px); padding: var(--mn-2) var(--mn-4); border-radius: var(--mn-r-panel) var(--mn-r-panel) 4px; background: var(--mn-sunken); box-shadow: var(--mn-panel-edge); white-space: pre-wrap; }
+.agent .body { padding: 0 var(--mn-3); }
+.actions { display: flex; gap: var(--mn-1); }
+.agent .actions { padding: 0 var(--mn-1); }

@@ -1,0 +1,20 @@
+.root { display: grid; gap: var(--mn-2); width: 100%; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.head { display: flex; justify-content: space-between; gap: var(--mn-4); }
+.value { color: var(--mn-muted); font-variant-numeric: tabular-nums; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.track { position: relative; height: 4px; overflow: hidden; border-radius: var(--mn-r-full); background: var(--mn-track); box-shadow: var(--mn-well); }
+.fill,
+.waiting { position: absolute; inset: 0; border-radius: inherit; background: var(--mn-accent); }
+.fill { transition: translate var(--mn-slow) var(--mn-ease); }
+.waiting { width: 40%; animation: pass 1600ms cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+/* On a scale: the same colours all the way along, faded past the mark */
+.scaled { position: relative; height: 12px; margin: var(--mn-1) 0; }
+.done, .rest { position: absolute; inset: 0; background: var(--scale); transition: clip-path var(--mn-slow) var(--mn-ease); }
+.done { clip-path: inset(0 calc(100% - var(--at) + 4px) 0 0 round 6px 3px 3px 6px); }
+.rest { clip-path: inset(0 0 0 calc(var(--at) + 4px) round 3px 6px 6px 3px); opacity: 0.36; }
+.mark { position: absolute; top: -4px; bottom: -4px; left: var(--at); border-left: 2px solid var(--mn-text); border-radius: 1px; translate: -50% 0; transition: left var(--mn-slow) var(--mn-ease); }
+.note { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }
+@keyframes pass { from { translate: -100%; } to { translate: 250%; } }
+/* Without movement, a still half-tone bar says the same */
+@media (prefers-reduced-motion: reduce) { .waiting { width: 100%; opacity: 0.4; animation: none; } }
+@media (forced-colors: active) { .track { border: 1px solid ButtonText; } .fill, .waiting, .done { background: Highlight; } }

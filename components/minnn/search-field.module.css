@@ -1,0 +1,40 @@
+/* A quieter edge than other fields, and a soft glow instead of a hard ring */
+.root {
+  --edge: var(--mn-line-strong);
+  --edge-hover: color-mix(in srgb, var(--mn-text) 40%, transparent);
+  --focus: inset 0 0 0 1px var(--mn-accent), 0 0 0 3px color-mix(in srgb, var(--mn-accent) 14%, transparent);
+}
+.root input { appearance: none; text-overflow: ellipsis; }
+.root input::-webkit-search-cancel-button { display: none; }
+
+.icon { fill: none; stroke: currentColor; stroke-linecap: round; }
+
+/* The lens leans in a little when you start */
+.lens { transition: rotate var(--mn-slow) var(--mn-ease-spring), color var(--mn-base) var(--mn-ease); }
+.root:has(input:focus) .lens { rotate: -10deg; color: var(--mn-text); }
+
+/* Clearing: the old words fade where they stood, then the placeholder comes back */
+.root input::placeholder { transition: opacity var(--mn-base) var(--mn-ease); }
+.clearing input::placeholder { opacity: 0; transition-duration: 0s; }
+.gone { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; pointer-events: none; white-space: pre; animation: leave var(--mn-fast) ease-out both; }
+@media (pointer: coarse) { .gone { font-size: var(--mn-text-title); } }
+@keyframes leave { to { opacity: 0; filter: blur(2px); translate: calc(var(--mn-1) * -1); } }
+
+/* Keeps its space while hidden, so the text never shifts */
+.clear {
+  position: relative;
+  transition:
+    opacity var(--mn-fast) var(--mn-ease),
+    scale var(--mn-base) var(--mn-ease-spring),
+    visibility 0s,
+    background-color var(--mn-fast) var(--mn-ease),
+    color var(--mn-fast) var(--mn-ease);
+}
+/* An easier target than it looks */
+.clear::after { position: absolute; inset: calc(var(--mn-2) * -1); content: ""; }
+.clear svg { transition: rotate var(--mn-base) var(--mn-ease); }
+.root:has(input:placeholder-shown) .clear,
+.clear:disabled { visibility: hidden; opacity: 0; scale: 0.6; transition: opacity var(--mn-fast) var(--mn-ease), scale var(--mn-fast) var(--mn-ease), visibility 0s var(--mn-fast); }
+.root:has(input:placeholder-shown) .clear svg { rotate: -45deg; }
+
+@media (prefers-reduced-motion: reduce) { .root:has(input:focus) .lens { rotate: none; } }

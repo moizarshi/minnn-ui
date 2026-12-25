@@ -1,0 +1,8 @@
+.root { display: grid; justify-items: center; padding: var(--mn-8) var(--mn-6); border-radius: var(--mn-r-panel); background: var(--mn-surface); box-shadow: var(--mn-panel-edge); color: var(--mn-muted); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); text-align: center; }
+.art { margin-bottom: var(--mn-5); }
+.icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--mn-4); border-radius: var(--mn-r-card); background: var(--mn-raised); box-shadow: var(--mn-lift); color: var(--mn-subtle); }
+.icon svg { width: 20px; height: 20px; stroke-width: var(--mn-icon-stroke); }
+.icon svg * { vector-effect: non-scaling-stroke; }
+.title { margin: 0; color: var(--mn-text); }
+.description { max-width: 280px; margin: var(--mn-1) 0 0; text-wrap: balance; }
+.action { margin-top: var(--mn-4); }

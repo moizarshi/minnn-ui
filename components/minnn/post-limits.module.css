@@ -1,0 +1,27 @@
+.root { container-type: inline-size; width: 100%; min-width: 0; margin: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.head { display: flex; justify-content: space-between; gap: var(--mn-3); padding-bottom: var(--mn-2); color: var(--mn-muted); }
+.head label { color: var(--mn-text); }
+.head [data-bad] { color: var(--mn-danger); }
+.field { display: grid; border-radius: var(--mn-r-card); background: var(--mn-field); box-shadow: inset 0 0 0 1px var(--mn-line-strong); transition: box-shadow var(--mn-fast) var(--mn-ease); }
+.field:focus-within { box-shadow: inset 0 0 0 1px var(--mn-accent), var(--mn-halo); }
+.field > * { grid-area: 1 / 1; box-sizing: border-box; min-height: 104px; margin: 0; padding: var(--mn-3); border: 0; font: inherit; letter-spacing: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.under { color: transparent; pointer-events: none; }
+.under mark { border-radius: 4px; background: color-mix(in oklab, var(--mn-danger) 20%, transparent); color: transparent; }
+.field textarea { width: 100%; height: 100%; overflow: hidden; background: none; color: var(--mn-text); outline: none; resize: none; }
+.field textarea::placeholder { color: var(--mn-faint); }
+.places { margin: var(--mn-3) calc(var(--mn-2) * -1) 0; padding: 0; list-style: none; }
+.places button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; display: grid; grid-template-columns: 112px minmax(0, 1fr) 72px; align-items: center; gap: var(--mn-3); width: 100%; height: 36px; box-sizing: border-box; padding: 0 var(--mn-2); border-radius: var(--mn-r-inner); color: var(--mn-muted); transition: background-color var(--mn-fast) var(--mn-ease), color var(--mn-fast) var(--mn-ease); }
+.places button:hover { background: var(--mn-row-hover); }
+.places [aria-pressed="true"] { background: var(--mn-control); color: var(--mn-text); }
+.places button:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: 1px; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lane { --tone: var(--mn-accent); position: relative; height: 4px; border-radius: var(--mn-r-full); background: var(--mn-control-hover); }
+[data-state="near"] .lane { --tone: var(--mn-data-3); }
+[data-state="over"] .lane { --tone: var(--mn-danger); }
+.lane i { display: block; height: 100%; border-radius: inherit; background: var(--tone); transform-origin: left; transition: scale var(--mn-base) var(--mn-ease), background-color var(--mn-base) var(--mn-ease); }
+.lane b { position: absolute; top: -4px; bottom: -4px; border-left: 1.5px solid var(--mn-muted); }
+.left { font-variant-numeric: tabular-nums; text-align: right; }
+[data-state="near"] .left { color: var(--mn-warning); }
+[data-state="over"] .left { color: var(--mn-danger); }
+.note { min-height: 20px; margin: var(--mn-2) 0 0; color: var(--mn-muted); }
+@container (max-width: 400px) { .places button { grid-template-columns: 104px minmax(0, 1fr) 72px; gap: var(--mn-2); } .note { min-height: 40px; } }

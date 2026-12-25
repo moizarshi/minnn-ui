@@ -1,0 +1,40 @@
+/* Sets off gently, then settles. Opening and closing share it, so when one closes as another opens the rows below stay calm */
+.root { --fold: 380ms; --fold-ease: cubic-bezier(0.32, 0.72, 0, 1); width: 100%; padding: var(--mn-1); box-sizing: border-box; border-radius: var(--mn-r-panel); background: var(--mn-surface); box-shadow: var(--mn-panel-edge); color: var(--mn-muted); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.head { margin: 0; font: inherit; }
+.button {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-2);
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--mn-2) var(--mn-3);
+  border: 0;
+  border-radius: var(--mn-r-card);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--mn-fast) var(--mn-ease), color var(--mn-fast) var(--mn-ease);
+}
+.title { flex: 1; min-width: 0; }
+.icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--mn-faint); }
+.icon svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); stroke-width: var(--mn-icon-stroke); }
+.icon svg * { vector-effect: non-scaling-stroke; }
+.arrow { flex: none; width: var(--mn-icon); height: var(--mn-icon); fill: none; stroke: var(--mn-subtle); stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--fold) var(--fold-ease), stroke var(--mn-fast) var(--mn-ease); }
+.button[aria-expanded="true"] { color: var(--mn-text); }
+.button[aria-expanded="true"] .arrow { rotate: 180deg; }
+@media (hover: hover) { .button:hover { background: var(--mn-sunken); color: var(--mn-text); } .button:hover .arrow { stroke: var(--mn-text); } }
+.button:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: -2px; }
+
+/* The words settle down into the space as it opens, and are gone before it has closed */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--fold) var(--fold-ease); }
+.fold[data-open] { grid-template-rows: 1fr; }
+.clip { min-height: 0; overflow: hidden; }
+.body { padding: var(--mn-1) var(--mn-3) var(--mn-4); opacity: 0; translate: 0 -8px; text-wrap: pretty; transition: opacity calc(var(--fold) * 0.45) ease-out, translate var(--fold) var(--fold-ease); }
+.body[data-icon] { padding-left: calc(var(--mn-3) + var(--mn-5) + var(--mn-2)); }
+.fold[data-open] .body { opacity: 1; translate: none; transition: opacity calc(var(--fold) * 0.8) ease-out calc(var(--fold) * 0.15), translate var(--fold) var(--fold-ease); }
+@media (prefers-reduced-motion: reduce) { .root { --fold: 0.01ms; } .body { translate: none; } }

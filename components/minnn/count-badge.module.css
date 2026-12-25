@@ -1,0 +1,12 @@
+.root { position: relative; display: inline-flex; }
+/* An icon that stands alone is larger than one beside words */
+.large > button,
+.large > * > button { --mn-icon: 20px; }
+.mark { display: inline-grid; justify-items: center; overflow: clip; min-width: 16px; height: 16px; padding: 0 var(--mn-1); box-sizing: border-box; border-radius: var(--mn-r-full); background: color-mix(in oklab, var(--mn-accent) 88%, black); color: #ffffff; font: 600 11px / 16px var(--mn-font); font-variant-numeric: tabular-nums; letter-spacing: 0; text-align: center; pointer-events: none; box-shadow: var(--mn-cap); }
+.number { grid-area: 1 / 1; }
+/* A gap in the colour behind it keeps the number clear of what it sits on. Set --mn-ground when that is not the page */
+.corner { position: absolute; top: -4px; left: calc(100% - 12px); box-shadow: var(--mn-cap), 0 0 0 2px var(--mn-ground, var(--mn-bg)); }
+/* Over the shoulder of a 20px icon. Longer numbers grow outwards */
+.bare { top: 0; left: calc(100% - 16px); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) { .mark { border: 1px solid ButtonText; } }

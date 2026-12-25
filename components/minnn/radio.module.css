@@ -1,0 +1,94 @@
+.group {
+  display: grid;
+  gap: var(--mn-3);
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+}
+.groupLabel { color: var(--mn-muted); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.options { display: grid; gap: var(--mn-4); justify-items: start; }
+.inline { display: flex; flex-wrap: wrap; gap: var(--mn-3) var(--mn-6); }
+
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--mn-3);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.control { position: relative; flex: none; }
+
+/* Invisible, but it is what gets clicked and focused. It reaches past the circle for an easier target. */
+.input {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--mn-2) * -1);
+  width: calc(100% + var(--mn-4));
+  height: calc(100% + var(--mn-4));
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--mn-r-full);
+  background: var(--mn-field);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-text) var(--mn-outline), transparent);
+  transition:
+    box-shadow var(--mn-fast) var(--mn-ease),
+    background-color var(--mn-fast) var(--mn-ease),
+    scale var(--mn-base) var(--mn-ease-spring);
+}
+/* Green grows from the middle, then the white dot lands on it */
+.circle::before,
+.circle::after {
+  grid-area: 1 / 1;
+  border-radius: inherit;
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity var(--mn-fast) var(--mn-ease), scale var(--mn-fast) var(--mn-ease);
+  content: "";
+}
+.circle::before { width: 20px; height: 20px; background: var(--mn-accent); box-shadow: var(--mn-cap); }
+.circle::after { z-index: 1; width: 8px; height: 8px; background: #ffffff; box-shadow: 0 1px 1px rgb(0 0 0 / 0.2); }
+
+.input:checked + .circle { box-shadow: inset 0 0 0 1px transparent; }
+.input:checked + .circle::before,
+.input:checked + .circle::after {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--mn-fast), var(--mn-base);
+  transition-timing-function: var(--mn-ease), var(--mn-ease-spring);
+}
+.input:checked + .circle::after { transition-delay: 40ms; }
+
+.root:active .input:not(:disabled) + .circle { scale: 0.9; }
+
+@media (hover: hover) {
+  .root:hover .input:not(:checked, :disabled) + .circle {
+    background: var(--mn-field-hover);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-text) 80%, transparent);
+  }
+}
+.input:focus-visible + .circle { outline: 2px solid var(--mn-focus); outline-offset: 2px; }
+
+.text { display: grid; }
+.description { color: var(--mn-muted); }
+.root:has(.input:disabled) { cursor: not-allowed; }
+.root:has(.input:disabled) > * { opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .root:active .input:not(:disabled) + .circle { scale: 1; }
+}
+@media (forced-colors: active) {
+  .circle { border: 1px solid ButtonText; }
+  .input:checked + .circle::after { background: ButtonText; }
+}

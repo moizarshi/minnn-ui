@@ -1,0 +1,14 @@
+.root { display: flex; align-items: center; gap: var(--mn-2); height: 20px; min-width: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); color: var(--mn-muted); opacity: 0; transition: opacity var(--mn-base) var(--mn-ease); }
+.root[data-busy] { opacity: 1; }
+.root svg { flex: none; overflow: visible; width: 28px; height: 16px; stroke-width: var(--mn-icon-stroke); }
+/* The pen follows the same line the ink is drawn on, at the same speed */
+.ink { stroke: var(--mn-accent); stroke-dasharray: 1; }
+.pen { fill: var(--mn-ground, var(--mn-bg)); offset-path: path("M2 11.500c2-5 4-5 3.500-1.500s1.500 3 3-.5 3-3 2.500 0 1.500 3 3-.5 3-3 2.500 0 1.500 2.500 3.500 1.500"); offset-rotate: 0deg; offset-anchor: 0 0; offset-distance: 100%; }
+.root[data-busy] .ink { animation: write 2200ms linear infinite; }
+.root[data-busy] .pen { animation: follow 2200ms linear infinite; }
+@keyframes write { 0% { stroke-dashoffset: 1; opacity: 1; } 62%, 80% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 97%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes follow { 0% { offset-distance: 0%; } 62%, 76% { offset-distance: 100%; } 100% { offset-distance: 0%; } }
+.words { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; animation: come var(--mn-base) var(--mn-ease); }
+@keyframes come { from { opacity: 0; } }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .root[data-busy] .ink, .root[data-busy] .pen, .words { animation: none; } }

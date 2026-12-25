@@ -1,0 +1,71 @@
+.list {
+  margin: 0;
+  padding: 0;
+  color: var(--mn-muted);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+  list-style: none;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--mn-2);
+  min-height: 40px;
+  padding: var(--mn-1) var(--mn-3);
+  border-radius: var(--mn-r-card);
+  transition: background-color var(--mn-base) var(--mn-ease);
+}
+/* Drawn inside the row, so it takes no space. Past the first row it starts under the words. The lines beside a lit row step aside for its round corners */
+.divided .row::before { content: ""; position: absolute; top: 0; right: var(--mn-3); left: var(--mn-3); height: 1px; background: var(--mn-line); pointer-events: none; transition: opacity var(--mn-fast) var(--mn-ease); }
+.divided .row + .row:has(> .lead)::before { left: 40px; }
+.divided .row:has(.action [aria-expanded="true"])::before,
+.divided .row:has(.action [aria-expanded="true"]) + .row::before { opacity: 0; }
+@media (hover: hover) { .divided .row:hover::before, .divided .row:hover + .row::before { opacity: 0; } }
+.press { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.press:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: -2px; }
+.press ~ * { pointer-events: none; }
+
+.lead { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--mn-faint); transition: color var(--mn-fast) var(--mn-ease); }
+.lead > svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); stroke-width: var(--mn-icon-stroke); }
+.words { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; gap: 0 var(--mn-2); min-width: 0; }
+.title { color: var(--mn-text); }
+.notes { display: contents; }
+.note,
+.aside { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }
+.aside { display: flex; flex: none; align-items: center; gap: var(--mn-2); }
+/* The role and the button share one spot, so nothing moves when they trade places */
+.end { display: grid; flex: none; align-items: center; justify-items: end; }
+.end > * { grid-area: 1 / 1; }
+.aside { transition: opacity var(--mn-fast) var(--mn-ease); }
+.amount { flex: none; color: var(--mn-text); font-variant-numeric: tabular-nums; }
+
+.action { position: relative; flex: none; opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }
+.press ~ .action { pointer-events: auto; }
+.row:focus-within .action,
+.action:has([aria-expanded="true"]) { opacity: 1; }
+@media (hover: hover) {
+  .row:is(:hover, :focus-within) .aside:has(+ .action),
+  .aside:has(+ .action [aria-expanded="true"]) { opacity: 0; }
+}
+/* No hover here, so both stay in view */
+@media (hover: none) { .end { display: flex; gap: var(--mn-1); } .action { opacity: 1; } }
+@media (hover: hover) {
+  .row:hover { background: var(--mn-row-hover); transition-duration: 40ms; }
+  .row:hover .lead { color: var(--mn-subtle); }
+  .row:hover .action { opacity: 1; }
+}
+.row:has(.action [aria-expanded="true"]) { background: var(--mn-row-hover); }
+
+/* One grid for the whole list, so every row shares its columns */
+.aligned { display: grid; grid-template-columns: auto fit-content(56%) minmax(0, 1fr) auto auto; }
+.aligned > .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0; }
+.aligned .words { display: contents; }
+.aligned .lead { grid-column: 1; margin-right: var(--mn-2); }
+.aligned .title { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aligned .notes { display: flex; grid-column: 3; gap: var(--mn-2); min-width: 0; padding-left: var(--mn-4); }
+.aligned .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aligned .amount { grid-column: 4; margin-left: var(--mn-2); }
+.aligned .end { grid-column: 5; margin-left: var(--mn-2); }
+
+.lead > svg * { vector-effect: non-scaling-stroke; }

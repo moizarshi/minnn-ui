@@ -1,0 +1,45 @@
+.art { display: block; width: 224px; max-width: 100%; height: auto; overflow: visible; fill: none; }
+.art path { stroke: var(--mn-art-line); stroke-width: 0.6; stroke-linejoin: round; stroke-linecap: round; }
+.art :is(.wall, .rim) { fill: currentColor; stroke: currentColor; stroke-width: 0.4; }
+.wall { color: color-mix(in srgb, var(--mn-art-left) var(--k), var(--mn-art-right)); }
+.rim { color: color-mix(in srgb, var(--mn-art-top) var(--k), var(--mn-art-left)); }
+.art .ring { stroke: none; }
+.art .up { fill: var(--mn-art-top); stroke: none; }
+.lit { stop-color: var(--mn-art-left); }
+.dim { stop-color: var(--mn-art-right); }
+.top { fill: var(--mn-art-top); }
+.right { fill: var(--mn-art-right); }
+.deep { fill: var(--mn-art-deep); }
+
+/* Materials: the same faces in another set of colours */
+.g { --mn-art-top: color-mix(in srgb, var(--mn-accent) 68%, #ffffff); --mn-art-left: color-mix(in srgb, var(--mn-accent) 86%, #ffffff); --mn-art-right: var(--mn-accent); --mn-art-line: color-mix(in srgb, var(--mn-accent) 76%, #000000); }
+.card { --mn-art-right: color-mix(in srgb, var(--mn-art-left) 90%, var(--mn-art-deep)); }
+.paper { --mn-art-left: color-mix(in srgb, var(--mn-art-top) 80%, var(--mn-art-line)); --mn-art-right: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); }
+.lining { --mn-art-right: color-mix(in srgb, var(--mn-accent) 22%, var(--mn-art-left)); }
+.in { --mn-art-left: color-mix(in srgb, var(--mn-art-deep) 82%, #000000); --mn-art-right: var(--mn-art-deep); }
+
+.art .cast { fill: var(--mn-art-shade); stroke: none; }
+.art .sticker { fill: #ffffff; stroke: none; opacity: 0.92; }
+.art .label { fill: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); stroke: none; }
+.art .glass { fill: color-mix(in srgb, var(--mn-accent) 12%, var(--mn-art-top)); }
+.art .gleam { fill: #ffffff; stroke: none; opacity: var(--mn-art-gleam); }
+.art .edge { fill: none; }
+.art .fine { stroke-width: 0.5; opacity: 0.7; }
+.art .rimlight { stroke: var(--mn-art-top); stroke-width: 0.8; }
+.art .ink { stroke-width: 0.9; }
+.art .bold { stroke: var(--mn-subtle); stroke-width: 1.8; }
+.art .big { stroke: var(--mn-subtle); stroke-width: 2.6; }
+.art .groove { stroke-width: 0.9; opacity: 0.6; }
+.art .shine { stroke: #ffffff; stroke-width: 1; opacity: 0.7; }
+.art .perf { stroke: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); stroke-width: 1.4; stroke-dasharray: 0 2.2; }
+.art .under { fill: var(--mn-art-line); stroke-width: 1.2; }
+.art .past { fill: color-mix(in srgb, var(--mn-art-line) 30%, transparent); stroke: none; }
+.art .wire { stroke: var(--mn-subtle); stroke-width: 1.8; }
+.art .rope { stroke: var(--mn-art-line); stroke-width: 3.4; }
+.art .ropeIn { stroke: var(--mn-art-top); stroke-width: 2.2; }
+.art .hole { fill: var(--mn-text); stroke: none; }
+.dot { fill: var(--mn-art-line); }
+
+.lift { transition: translate var(--mn-slow) var(--mn-ease); }
+@media (hover: hover) { :is(.art, :has(> .art)):hover .lift { translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .lift { translate: none !important; } }

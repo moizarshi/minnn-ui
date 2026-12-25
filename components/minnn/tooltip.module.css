@@ -1,0 +1,55 @@
+.place { position: fixed; z-index: 1000; top: 0; left: 0; }
+.bubble {
+  position: relative;
+  border-radius: var(--mn-r-inner);
+  background: var(--mn-raised);
+  box-shadow: 0 0 0 1px var(--mn-line-strong), 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 16px -4px rgb(0 0 0 / 0.2);
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+}
+
+/* Words are cut off at the edge while the bubble is still catching up with them */
+.clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.words {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--mn-2);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, calc(100vw - var(--mn-4)));
+  min-height: 32px;
+  padding: var(--mn-1) var(--mn-3);
+  text-wrap: pretty;
+}
+.words[data-key] { padding-right: var(--mn-1); }
+
+.key {
+  flex: none;
+  padding: var(--mn-1) var(--mn-2);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mn-text) 10%, transparent);
+  color: var(--mn-muted);
+  font: inherit;
+  line-height: var(--mn-line-meta);
+  white-space: nowrap;
+}
+
+/* Overlaps the bubble by a pixel, so its own edge line is hidden under the pointer */
+.pointer {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% - 1px);
+  left: calc(var(--mn-3) / -2);
+  width: var(--mn-3);
+  aspect-ratio: 2;
+  overflow: visible;
+  fill: var(--mn-raised);
+}
+.pointer[data-side="top"] { top: calc(100% - 1px); bottom: auto; scale: 1 -1; }
+.rim { fill: none; stroke: var(--mn-line-strong); }
+@media (forced-colors: active) { .bubble { border: 1px solid CanvasText; } }
+.pointer[data-side="right"] { display: none; }

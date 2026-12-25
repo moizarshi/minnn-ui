@@ -1,0 +1,5 @@
+.line { height: 1px; background: var(--mn-line); }
+.vertical { flex: none; align-self: stretch; width: 1px; min-height: 16px; background: var(--mn-line); }
+.words { display: flex; align-items: center; gap: var(--mn-3); color: var(--mn-subtle); font: var(--mn-weight) var(--mn-text-meta) / var(--mn-line-meta) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.words::before,
+.words::after { flex: 1; min-width: 16px; height: 1px; background: var(--mn-line); content: ""; }

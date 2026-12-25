@@ -1,0 +1,218 @@
+/* minnn foundation
+   Import once at the root of your app. Every minnn component reads these variables and nothing else,
+   so changing a value here restyles the whole library. The mn- prefix keeps them clear of your own.
+   Light is the default. Dark applies under .dark or [data-theme="dark"].
+   [data-theme="light"] turns a part of a dark page light again. */
+
+:root,
+[data-theme="light"] {
+  /* Colour: backgrounds. A grey panel on a near-white page, and a white card on the panel */
+  --mn-bg: #fdfdfd;
+  --mn-surface: #f0f2f1;
+  --mn-side: #f0f2f1; /* the navigation beside or above a page. In dark it sits below the page, with a faint edge */
+  --mn-side-edge: transparent;
+  --mn-raised: #ffffff; /* menus, dialogs */
+  --mn-sunken: #e3e7e5; /* hovered and selected rows, disabled controls */
+  --mn-segment: var(--mn-raised); /* the part that slides inside a track */
+  --mn-track: #c9d0cc; /* switch, slider and progress tracks */
+  --mn-track-hover: #bac3be;
+  --mn-line: rgb(16 48 38 / 0.1);
+  --mn-line-strong: rgb(16 48 38 / 0.2);
+  --mn-outline: 56%; /* how much of the text colour is in the outline of an empty checkbox or radio */
+
+  /* Colour: text */
+  --mn-text: #10291f;
+  --mn-muted: #46514c;
+  --mn-subtle: #55605b;
+
+  --mn-faint: #76817b; /* icons, separators and dots. Too light for words */
+  --mn-lift: 0 0 0 1px rgb(16 48 38 / 0.07), 0 1px 1px rgb(16 48 38 / 0.05), 0 2px 4px -1px rgb(16 48 38 / 0.09); /* the white card on a panel */
+  /* Finish. One pixel each, so things look made rather than cut out */
+  --mn-panel-edge: inset 0 0 0 1px rgb(16 48 38 / 0.04);
+  --mn-cap: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -1px 0 rgb(0 0 0 / 0.14); /* solid colours: light above, shade below */
+  --mn-cap-down: inset 0 1px 2px rgb(0 0 0 / 0.24), inset 0 0 0 rgb(0 0 0 / 0); /* the same, pressed */
+  --mn-well: inset 0 1px 2px rgb(16 48 38 / 0.1); /* tracks, set into the surface */
+  --mn-dip: inset 0 1px 1px rgb(16 48 38 / 0.05); /* fields, only just */
+  --mn-knob: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.2); /* what you drag */
+  --mn-key: 0 0 0 1px rgb(16 48 38 / 0.1), 0 1px 0 1px rgb(16 48 38 / 0.14); /* a key, thicker below */
+  --mn-float: 0 0 0 1px rgb(16 48 38 / 0.07), 0 1px 1px rgb(16 48 38 / 0.05), 0 4px 8px -2px rgb(16 48 38 / 0.06), 0 16px 32px -8px rgb(16 48 38 / 0.12); /* messages that float over the page */
+
+  /* The faces of isometric pictures, lit from the upper left */
+  --mn-art-top: #ffffff;
+  --mn-art-left: #e6ece9;
+  --mn-art-right: #d0d9d5;
+  --mn-art-deep: #a3b0aa;
+  --mn-art-line: #a2b0a9;
+  --mn-art-shade: rgb(16 48 38 / 0.14);
+  --mn-art-gleam: 0.9;
+
+  /* Colour: controls. Flat, with one step for hover. See-through, so they sit on the page or a panel alike */
+  --mn-primary: #23813a; /* the same green in light and dark */
+  --mn-primary-hover: #25863d;
+  --mn-on-primary: #ffffff;
+  --mn-control: rgb(16 48 38 / 0.07);
+  --mn-control-hover: rgb(16 48 38 / 0.12);
+  --mn-row-hover: rgb(16 48 38 / 0.06); /* the table row under the pointer, and the cell in it */
+  --mn-cell-hover: rgb(16 48 38 / 0.11);
+  --mn-field: #ffffff; /* what you type in or tick */
+  --mn-field-hover: #ffffff;
+  --mn-control-edge: inset 0 0 0 1px rgb(16 48 38 / 0.08), inset 0 -1px 0 rgb(16 48 38 / 0.06);
+
+  /* Colour: meaning. Only for data and state, never for decoration */
+  --mn-accent: #2c8f40; /* switched on, selected */
+  --mn-danger: oklch(49% 0.195 25);
+  --mn-danger-fill: oklch(52% 0.2 25); /* behind white words */
+  --mn-success: #1a7a2a;
+  --mn-warning: oklch(55% 0.13 68);
+  /* Parts of a whole, always in this order. Told apart by colour-blind readers too */
+  --mn-data-1: #2c8f40;
+  --mn-data-2: #3b78e0;
+  --mn-data-3: #c77a12;
+  --mn-data-4: #752c86;
+  /* From low to high, along the whole length. Only where a value sits on a scale */
+  --mn-scale-warm: linear-gradient(90deg in oklab, #ef8f86, #ebb056 58%, #eac747);
+  --mn-scale-blend: linear-gradient(90deg in oklab, #e8cd42, #a2bd8c 52%, #69afef);
+  --mn-scale-cool: linear-gradient(90deg in oklab, #69aff1, #81c4c3 44%, #b2e687);
+  /* Fine diagonal lines in the colour of the words around them. For what is spare, saved or left out */
+  --mn-hatch: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 36%, transparent) 0 1px, transparent 1px 5px);
+  --mn-focus: #46514c;
+  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-accent) 20%, transparent); /* around the field you type in */
+  --mn-halo-danger: 0 0 0 3px color-mix(in srgb, var(--mn-danger) 16%, transparent);
+  --mn-shine-rest: #46514c; /* words while work goes on, and the light that passes through them */
+  --mn-shine: #b4c2bb;
+  --mn-bone: rgb(16 48 38 / 0.11); /* shapes that hold a place while loading, and the light that crosses them */
+  --mn-bone-light: rgb(255 255 255 / 0.42);
+  --mn-person: 89% 0.05; /* avatars: lightness and strength, the hue comes from the name */
+  --mn-person-ink: 40% 0.08;
+
+  /* Load Instrument Sans in 400 and 600, from Google Fonts or your own files.
+     Type: 14 for content, 12 for meta, 16 for a title, 24 for a figure */
+  --mn-font: "Instrument Sans", "Inter", system-ui, sans-serif;
+  --mn-text-meta: 12px;
+  --mn-text-body: 14px;
+  --mn-text-title: 16px;
+  --mn-text-figure: 24px;
+  --mn-line-meta: 16px;
+  --mn-line-body: 20px;
+  --mn-line-title: 24px;
+  --mn-line-figure: 32px;
+  --mn-weight: 400;
+  --mn-weight-medium: 600;
+  --mn-tracking: 0.01em;
+  --mn-tracking-figure: -0.01em; /* large figures sit closer */
+
+  /* Space: 4px grid. The number is how many 4px steps. Use these for every padding, margin and gap */
+  --mn-1: 4px;
+  --mn-2: 8px;
+  --mn-3: 12px;
+  --mn-4: 16px;
+  --mn-5: 20px;
+  --mn-6: 24px;
+  --mn-8: 32px;
+  --mn-10: 40px;
+  --mn-12: 48px;
+  --mn-16: 64px;
+
+  /* Control heights */
+  --mn-h-sm: 32px;
+  --mn-h-md: 36px;
+  --mn-h-lg: 44px;
+
+  /* Radius: 12 for buttons, menus and cards, 8 inside a rounded parent, 16 for panels */
+  --mn-r-control: 12px;
+  --mn-r-inner: 8px;
+  --mn-r-card: 12px;
+  --mn-r-panel: 16px;
+  --mn-r-full: 999px;
+
+  /* Icons: one thin line, two sizes. 18 beside a 14px title or row, 16 inside controls, badges and small text.
+     Beside text they sit in a 20px space, 8px from the words.
+     faint when they only label, subtle inside a control, the text colour when they are the button */
+  --mn-icon: 16px;
+  --mn-icon-lead: 18px;
+  --mn-icon-stroke: 1.5; /* in real pixels, whatever size the icon was drawn at */
+
+  /* Motion: the same feel as motion.ts, for plain CSS */
+  --mn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mn-ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --mn-fast: 150ms;
+  --mn-base: 250ms;
+  --mn-slow: 450ms;
+}
+
+.dark,
+[data-theme="dark"] {
+  --mn-bg: #121212;
+  --mn-surface: #181818;
+  --mn-side: #0d0d0d;
+  --mn-side-edge: rgb(255 255 255 / 0.07);
+  --mn-raised: #222222;
+  --mn-sunken: #2b2b2b;
+  --mn-segment: #606060;
+  --mn-track: #484848;
+  --mn-track-hover: #606060;
+  --mn-line: rgb(255 255 255 / 0.04);
+  --mn-line-strong: rgb(255 255 255 / 0.07);
+  --mn-outline: 40%;
+
+  --mn-text: #eeeeee;
+  --mn-muted: #b4b4b4;
+  --mn-subtle: #9c9c9c;
+
+  --mn-faint: #7a7a7a;
+  --mn-lift: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 0 0 1px rgb(255 255 255 / 0.03), 0 1px 4px rgb(0 0 0 / 0.3);
+  --mn-panel-edge: inset 0 0 0 1px rgb(255 255 255 / 0.018);
+  --mn-cap: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.16);
+  --mn-well: inset 0 1px 2px rgb(0 0 0 / 0.28);
+  --mn-dip: inset 0 1px 1px rgb(0 0 0 / 0.16);
+  --mn-knob: 0 0 0 1px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.2), 0 2px 4px -1px rgb(0 0 0 / 0.4);
+  --mn-key: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 0 1px rgb(0 0 0 / 0.48);
+  --mn-float: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05), 0 4px 8px -2px rgb(0 0 0 / 0.3), 0 16px 32px -8px rgb(0 0 0 / 0.56); /* messages that float over the page */
+
+  /* The faces of isometric pictures, lit from the upper left */
+  --mn-art-top: #5c5c5c;
+  --mn-art-left: #464646;
+  --mn-art-right: #363636;
+  --mn-art-deep: #1e1e1e;
+  --mn-art-line: #858585;
+  --mn-art-shade: rgb(0 0 0 / 0.42);
+  --mn-art-gleam: 0.14;
+
+  --mn-primary: #23813a;
+  --mn-primary-hover: #25863d;
+  --mn-on-primary: #ffffff;
+  --mn-control: rgb(255 255 255 / 0.09);
+  --mn-control-hover: rgb(255 255 255 / 0.14);
+  --mn-row-hover: rgb(255 255 255 / 0.055);
+  --mn-cell-hover: rgb(255 255 255 / 0.11);
+  --mn-field: #222222;
+  --mn-field-hover: #2b2b2b;
+  --mn-control-edge: inset 0 0 0 1px rgb(255 255 255 / 0.02), inset 0 1px 0 rgb(255 255 255 / 0.03);
+
+  --mn-accent: #2c8f40;
+  --mn-danger: oklch(72% 0.18 23);
+  --mn-danger-fill: oklch(50% 0.17 25); /* behind white words */
+  --mn-success: #6abf7b;
+  --mn-warning: #e5b567;
+  --mn-data-1: #2c8f40;
+  --mn-data-2: #5a8fee;
+  --mn-data-3: #d08a2a;
+  --mn-data-4: #d79fd8;
+  --mn-focus: #b4b4b4;
+  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-accent) 28%, transparent);
+  --mn-halo-danger: 0 0 0 3px color-mix(in srgb, var(--mn-danger) 18%, transparent);
+  --mn-shine-rest: #949494;
+  --mn-shine: #ffffff;
+  --mn-bone: rgb(255 255 255 / 0.09);
+  --mn-bone-light: rgb(255 255 255 / 0.12);
+  --mn-person: 38% 0.05;
+  --mn-person-ink: 90% 0.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mn-fast: 0.01ms;
+    --mn-base: 0.01ms;
+    --mn-slow: 0.01ms;
+  }
+}

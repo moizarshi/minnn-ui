@@ -1,0 +1,17 @@
+{
+  "name": "minnn-ui",
+  "private": true,
+  "description": "Free React components from Minnn UI, installed with the shadcn CLI.",
+  "license": "MIT",
+  "homepage": "https://minnn.site",
+  "scripts": {
+    "build": "shadcn build registry.json --output public/r"
+  },
+  "devDependencies": {
+    "shadcn": "^4.24.1"
+  },
+  "peerDependencies": {
+    "motion": "^15.0.3",
+    "react": "^19.0.0"
+  }
+}

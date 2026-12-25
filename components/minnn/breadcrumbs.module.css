@@ -1,0 +1,43 @@
+.root { color: var(--mn-subtle); font: var(--mn-weight) var(--mn-text-meta) / var(--mn-line-meta) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.md { font-size: var(--mn-text-body); line-height: var(--mn-line-body); }
+.list { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.item { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+
+.link,
+.here {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--mn-1) var(--mn-2);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  transition: color var(--mn-fast) var(--mn-ease), background-color var(--mn-fast) var(--mn-ease);
+}
+.md :is(.link, .here) { gap: var(--mn-2); border-radius: var(--mn-r-inner); }
+.link { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* The first word, not its padding, lines up with the page */
+.item:first-child > :is(.link, .here) { margin-left: calc(var(--mn-2) * -1); }
+.here[aria-current] { color: var(--mn-text); }
+.label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:is(.link, .here) svg { flex: none; width: var(--mn-icon); height: var(--mn-icon); color: var(--mn-faint); stroke-width: var(--mn-icon-stroke); transition: color var(--mn-fast) var(--mn-ease); }
+:is(.link, .here) svg * { vector-effect: non-scaling-stroke; }
+.here[aria-current] svg { color: var(--mn-subtle); }
+.link .dots { fill: none; stroke: var(--mn-subtle); stroke-width: 2; stroke-linecap: round; }
+
+.separator { flex: none; width: 12px; height: 12px; fill: none; stroke: var(--mn-faint); stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+
+@media (hover: hover) {
+  .link:hover { background: var(--mn-control); color: var(--mn-text); }
+  .link:hover svg { color: var(--mn-text); }
+}
+.link[aria-expanded="true"] { background: var(--mn-control); color: var(--mn-text); }
+.link:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: 0; }

@@ -1,0 +1,4 @@
+.root { display: flex; flex-wrap: wrap; gap: var(--mn-2); }
+.item { min-height: 36px; margin: 0; padding: var(--mn-2) var(--mn-3); box-sizing: border-box; border: 0; border-radius: var(--mn-r-control); background: var(--mn-control); box-shadow: var(--mn-control-edge); color: var(--mn-muted); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--mn-fast) var(--mn-ease), color var(--mn-fast) var(--mn-ease); }
+@media (hover: hover) { .item:hover { background: var(--mn-control-hover); color: var(--mn-text); } }
+.item:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: 2px; }

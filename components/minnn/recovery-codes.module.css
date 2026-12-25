@@ -1,0 +1,20 @@
+.root { container-type: inline-size; width: 100%; min-width: 0; margin: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--mn-3); margin-bottom: var(--mn-4); }
+.head { display: flex; flex: 1 1 160px; flex-wrap: wrap; align-items: baseline; gap: 0 var(--mn-2); min-width: 0; color: var(--mn-muted); font-variant-numeric: tabular-nums; }
+.label { flex: 0 0 100%; }
+.figure { color: var(--mn-text); font-size: var(--mn-text-figure); line-height: var(--mn-line-figure); letter-spacing: var(--mn-tracking-figure); }
+.head [data-low] { color: var(--mn-warning); }
+.show { min-width: 72px; }
+.codes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--mn-6); margin: 0; padding: 0; list-style: none; }
+.codes li { display: flex; align-items: center; gap: var(--mn-3); height: 40px; border-top: 1px solid var(--mn-line); }
+.n { width: 16px; color: var(--mn-faint); font-variant-numeric: tabular-nums; }
+.code { font-size: var(--mn-text-title); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; filter: blur(6px); opacity: 0.6; user-select: none; transition: filter var(--mn-slow) var(--mn-ease), opacity var(--mn-slow) var(--mn-ease); }
+[data-shown] .code { filter: none; opacity: 1; user-select: text; }
+[data-used] .code { color: var(--mn-faint); text-decoration: line-through; }
+.used { margin-left: auto; color: var(--mn-muted); font-size: var(--mn-text-meta); }
+.root p { margin: 0; padding: var(--mn-3) 0; border-top: 1px solid var(--mn-line); color: var(--mn-muted); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mn-2); }
+.acts > span { display: flex; gap: var(--mn-2); }
+.new { justify-content: flex-start; min-width: 176px; margin-left: calc(var(--mn-3) * -1); }
+@container (max-width: 480px) { .codes { gap: 0 var(--mn-4); } .code { font-size: var(--mn-text-body); letter-spacing: 0.02em; } .n { display: none; } }
+@media (prefers-reduced-motion: reduce) { .code { transition: none; } }

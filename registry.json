@@ -1,0 +1,1584 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "minnn",
+  "homepage": "https://minnn.site",
+  "items": [
+    {
+      "name": "foundation",
+      "type": "registry:lib",
+      "title": "Foundation",
+      "description": "Colour, type, space, radius and motion variables. Import foundation.css once at the root of your app.",
+      "files": [
+        {
+          "path": "lib/minnn/foundation.css",
+          "type": "registry:file",
+          "target": "lib/minnn/foundation.css"
+        },
+        {
+          "path": "lib/minnn/cx.ts",
+          "type": "registry:file",
+          "target": "lib/minnn/cx.ts"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "The four springs and one fade every animated component uses.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "lib/minnn/motion.ts",
+          "type": "registry:file",
+          "target": "lib/minnn/motion.ts"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
+      "name": "rolling",
+      "type": "registry:lib",
+      "title": "Rolling",
+      "description": "A figure whose digits roll when it changes.",
+      "files": [
+        {
+          "path": "lib/minnn/rolling.tsx",
+          "type": "registry:file",
+          "target": "lib/minnn/rolling.tsx"
+        },
+        {
+          "path": "lib/minnn/rolling.module.css",
+          "type": "registry:file",
+          "target": "lib/minnn/rolling.module.css"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
+      "name": "typing",
+      "type": "registry:lib",
+      "title": "Typing",
+      "description": "Keeps a field to letters, digits, a number or money, typed or pasted.",
+      "files": [
+        {
+          "path": "lib/minnn/typing.ts",
+          "type": "registry:file",
+          "target": "lib/minnn/typing.ts"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
+      "name": "days",
+      "type": "registry:lib",
+      "title": "Days",
+      "description": "Counts and writes days, for plans and due dates.",
+      "files": [
+        {
+          "path": "lib/minnn/days.ts",
+          "type": "registry:file",
+          "target": "lib/minnn/days.ts"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Six variants, three sizes, an icon-only shape, and a loading state that keeps its width.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/button.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/button.tsx"
+        },
+        {
+          "path": "components/minnn/button.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/button.module.css"
+        }
+      ],
+      "categories": [
+        "buttons"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Joins buttons into one strip.",
+      "registryDependencies": [
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/button-group.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/button-group.tsx"
+        },
+        {
+          "path": "components/minnn/button-group.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/button-group.module.css"
+        }
+      ],
+      "categories": [
+        "buttons"
+      ]
+    },
+    {
+      "name": "send-button",
+      "type": "registry:ui",
+      "title": "Send button",
+      "description": "Send, and see that it went, with Retry when it did not.",
+      "registryDependencies": [
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/send-button.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/send-button.tsx"
+        },
+        {
+          "path": "components/minnn/send-button.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/send-button.module.css"
+        }
+      ],
+      "categories": [
+        "buttons"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A springy on and off switch with a label, a description and two sizes. No script needed.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/switch.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/switch.tsx"
+        },
+        {
+          "path": "components/minnn/switch.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/switch.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A check that draws itself, with a partly selected state, a label, a description and two sizes.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/checkbox.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/checkbox.tsx"
+        },
+        {
+          "path": "components/minnn/checkbox.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/checkbox.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "One choice from a short list, with labels, descriptions and arrow keys.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/radio.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/radio.tsx"
+        },
+        {
+          "path": "components/minnn/radio.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/radio.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short word or a count in five tones.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/badge.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/badge.tsx"
+        },
+        {
+          "path": "components/minnn/badge.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/badge.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "One tooltip that glides along a toolbar, stretching to fit each label, with room for a shortcut.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/tooltip.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/tooltip.tsx"
+        },
+        {
+          "path": "components/minnn/tooltip.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/tooltip.module.css"
+        }
+      ],
+      "categories": [
+        "menus-and-layers"
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "A labelled input with a note, an error and room for icons or units.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/typing"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/text-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/text-field.tsx"
+        },
+        {
+          "path": "components/minnn/text-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/text-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown with a travelling highlight, type to find, descriptions and full keyboard support.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion",
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/select.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/select.tsx"
+        },
+        {
+          "path": "components/minnn/select.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/select.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "A password input with a show and hide button.",
+      "registryDependencies": [
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/password-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/password-field.tsx"
+        },
+        {
+          "path": "components/minnn/password-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/password-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "A search input that clears with a button or Esc.",
+      "registryDependencies": [
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/search-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/search-field.tsx"
+        },
+        {
+          "path": "components/minnn/search-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/search-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "text-area",
+      "type": "registry:ui",
+      "title": "Text area",
+      "description": "A multi-line field that grows with its text and can count characters.",
+      "registryDependencies": [
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/text-area.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/text-area.tsx"
+        },
+        {
+          "path": "components/minnn/text-area.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/text-area.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Two to five short choices with a sliding highlight.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/segmented.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/segmented.tsx"
+        },
+        {
+          "path": "components/minnn/segmented.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/segmented.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A range slider whose knob follows the pointer smoothly, with a label and a formatted value.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/slider.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/slider.tsx"
+        },
+        {
+          "path": "components/minnn/slider.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/slider.module.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A photo, or a sphere of melting colour drawn from the name.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/avatar.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/avatar.tsx"
+        },
+        {
+          "path": "components/minnn/avatar.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/avatar.module.css"
+        },
+        {
+          "path": "components/minnn/avatar-sphere.ts",
+          "type": "registry:file",
+          "target": "components/minnn/avatar-sphere.ts"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Actions behind a button, with icons, shortcuts and full keyboard support.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/menu.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/menu.tsx"
+        },
+        {
+          "path": "components/minnn/menu.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/menu.module.css"
+        }
+      ],
+      "categories": [
+        "menus-and-layers"
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:ui",
+      "title": "Panel",
+      "description": "A soft grey block for one topic, with a header, running text and a white card.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/panel.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/panel.tsx"
+        },
+        {
+          "path": "components/minnn/panel.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/panel.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "properties",
+      "type": "registry:ui",
+      "title": "Properties",
+      "description": "Label and value rows with icons, notes and a See all button.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/properties.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/properties.tsx"
+        },
+        {
+          "path": "components/minnn/properties.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/properties.module.css"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "List row",
+      "description": "Rows with a lead, quiet notes, a hover highlight and an action.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/list-row.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/list-row.tsx"
+        },
+        {
+          "path": "components/minnn/list-row.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/list-row.module.css"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "checklist",
+      "type": "registry:ui",
+      "title": "Checklist",
+      "description": "Tasks with a round check and a line that draws through the words.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/checklist.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/checklist.tsx"
+        },
+        {
+          "path": "components/minnn/checklist.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/checklist.module.css"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "A quiet trail of links, with icons, two separators and a menu for long paths.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/menu"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/breadcrumbs.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/breadcrumbs.tsx"
+        },
+        {
+          "path": "components/minnn/breadcrumbs.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/breadcrumbs.module.css"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress bar",
+      "description": "A thin bar with a label, a value and a waiting state.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/progress.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/progress.tsx"
+        },
+        {
+          "path": "components/minnn/progress.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/progress.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Folding answers, one at a time or several.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/accordion.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/accordion.tsx"
+        },
+        {
+          "path": "components/minnn/accordion.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/accordion.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Keyboard key",
+      "description": "Keys to press, drawn as keys.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/kbd.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/kbd.tsx"
+        },
+        {
+          "path": "components/minnn/kbd.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/kbd.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Grey shapes that hold the place of something loading.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/skeleton.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/skeleton.tsx"
+        },
+        {
+          "path": "components/minnn/skeleton.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/skeleton.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value and ticks to say so.",
+      "registryDependencies": [
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/copy-button.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/copy-button.tsx"
+        },
+        {
+          "path": "components/minnn/copy-button.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/copy-button.module.css"
+        }
+      ],
+      "categories": [
+        "buttons"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page numbers with arrows that never move.",
+      "registryDependencies": [
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/pagination.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/pagination.tsx"
+        },
+        {
+          "path": "components/minnn/pagination.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/pagination.module.css"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "An isometric picture, a few words and a way forward.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/empty-state.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/empty-state.tsx"
+        },
+        {
+          "path": "components/minnn/empty-state.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/empty-state.module.css"
+        },
+        {
+          "path": "components/minnn/empty-art.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/empty-art.tsx"
+        },
+        {
+          "path": "components/minnn/empty-art.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/empty-art.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel beside its button.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/popover.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/popover.tsx"
+        },
+        {
+          "path": "components/minnn/popover.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/popover.module.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "menus-and-layers"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A question that waits for an answer, on the browser's own dialog.",
+      "registryDependencies": [
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/dialog.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/dialog.tsx"
+        },
+        {
+          "path": "components/minnn/dialog.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/dialog.module.css"
+        }
+      ],
+      "categories": [
+        "menus-and-layers"
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Where you are in a short run of steps.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/stepper.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/stepper.tsx"
+        },
+        {
+          "path": "components/minnn/stepper.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/stepper.module.css"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "count-badge",
+      "type": "registry:ui",
+      "title": "Count badge",
+      "description": "A small count on a button or in line.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/count-badge.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/count-badge.tsx"
+        },
+        {
+          "path": "components/minnn/count-badge.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/count-badge.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "What a person or an agent said.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/message.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/message.tsx"
+        },
+        {
+          "path": "components/minnn/message.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/message.module.css"
+        }
+      ],
+      "categories": [
+        "agent-chat"
+      ]
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:ui",
+      "title": "Suggestions",
+      "description": "Ready-made things to ask.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/suggestions.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/suggestions.tsx"
+        },
+        {
+          "path": "components/minnn/suggestions.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/suggestions.module.css"
+        }
+      ],
+      "categories": [
+        "agent-chat"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "News that stays in the page until it is dealt with.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/button",
+        "@minnn/motion"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/banner.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/banner.tsx"
+        },
+        {
+          "path": "components/minnn/banner.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/banner.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "color-swatches",
+      "type": "registry:ui",
+      "title": "Colour swatches",
+      "description": "Pick one of a few named colours.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/color-swatches.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/color-swatches.tsx"
+        },
+        {
+          "path": "components/minnn/color-swatches.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/color-swatches.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "save-status",
+      "type": "registry:ui",
+      "title": "Save status",
+      "description": "Whether your work is safe, in a few quiet words.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/save-status.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/save-status.tsx"
+        },
+        {
+          "path": "components/minnn/save-status.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/save-status.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time field",
+      "description": "Type a time or change it with the arrow keys.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/time-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/time-field.tsx"
+        },
+        {
+          "path": "components/minnn/time-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/time-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "Copy field",
+      "description": "A link or a key to copy.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/text-field",
+        "@minnn/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/copy-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/copy-field.tsx"
+        },
+        {
+          "path": "components/minnn/copy-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/copy-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "A line, with or without words in it.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/divider.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/divider.tsx"
+        },
+        {
+          "path": "components/minnn/divider.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/divider.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "read-more",
+      "type": "registry:ui",
+      "title": "Read more",
+      "description": "Long text, cut short until opened.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/read-more.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/read-more.tsx"
+        },
+        {
+          "path": "components/minnn/read-more.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/read-more.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "milestones",
+      "type": "registry:ui",
+      "title": "Milestones",
+      "description": "The points a project has to reach, with one mark for each task.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/days"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/milestones.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/milestones.tsx"
+        },
+        {
+          "path": "components/minnn/milestones.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/milestones.module.css"
+        }
+      ],
+      "categories": [
+        "projects"
+      ]
+    },
+    {
+      "name": "person-row",
+      "type": "registry:lib",
+      "title": "Person row",
+      "description": "The row shared by the team components.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/motion",
+        "@minnn/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/person-row.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/person-row.tsx"
+        },
+        {
+          "path": "components/minnn/person-row.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/person-row.module.css"
+        }
+      ]
+    },
+    {
+      "name": "pending-invites",
+      "type": "registry:ui",
+      "title": "Pending invites",
+      "description": "Who has not answered yet, and how long each invite still works.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/days",
+        "@minnn/button",
+        "@minnn/person-row"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/pending-invites.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/pending-invites.tsx"
+        },
+        {
+          "path": "components/minnn/pending-invites.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/pending-invites.module.css"
+        }
+      ],
+      "categories": [
+        "team"
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A soft coloured word, or a chip for a person.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/tag.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/tag.tsx"
+        },
+        {
+          "path": "components/minnn/tag.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/tag.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "record-name",
+      "type": "registry:ui",
+      "title": "Record name",
+      "description": "A small mark and a name.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/record-name.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/record-name.tsx"
+        },
+        {
+          "path": "components/minnn/record-name.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/record-name.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "tool-connections",
+      "type": "registry:ui",
+      "title": "Tool connections",
+      "description": "The apps an agent gets its tools from.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/tool-connections.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/tool-connections.tsx"
+        },
+        {
+          "path": "components/minnn/tool-connections.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/tool-connections.module.css"
+        }
+      ],
+      "categories": [
+        "agent-tools"
+      ]
+    },
+    {
+      "name": "tool-limits",
+      "type": "registry:ui",
+      "title": "Tool limits",
+      "description": "How often each tool may still be used, and whether it lasts.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/tool-limits.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/tool-limits.tsx"
+        },
+        {
+          "path": "components/minnn/tool-limits.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/tool-limits.module.css"
+        }
+      ],
+      "categories": [
+        "agent-tools"
+      ]
+    },
+    {
+      "name": "access-keys",
+      "type": "registry:ui",
+      "title": "Access keys",
+      "description": "Keys other programs use to get in, shown in full once.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/button",
+        "@minnn/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/access-keys.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/access-keys.tsx"
+        },
+        {
+          "path": "components/minnn/access-keys.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/access-keys.module.css"
+        }
+      ],
+      "categories": [
+        "tool-integration"
+      ]
+    },
+    {
+      "name": "autonomy-level",
+      "type": "registry:ui",
+      "title": "Autonomy level",
+      "description": "How much an agent does alone, and who does what at every level.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/segmented"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/autonomy-level.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/autonomy-level.tsx"
+        },
+        {
+          "path": "components/minnn/autonomy-level.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/autonomy-level.module.css"
+        }
+      ],
+      "categories": [
+        "automation"
+      ]
+    },
+    {
+      "name": "unit-field",
+      "type": "registry:ui",
+      "title": "Unit field",
+      "description": "A number and its unit, worked out again when the unit changes.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/unit-field.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/unit-field.tsx"
+        },
+        {
+          "path": "components/minnn/unit-field.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/unit-field.module.css"
+        }
+      ],
+      "categories": [
+        "fields"
+      ]
+    },
+    {
+      "name": "weekday-picker",
+      "type": "registry:ui",
+      "title": "Weekday picker",
+      "description": "Days of the week to switch on or off.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/weekday-picker.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/weekday-picker.tsx"
+        },
+        {
+          "path": "components/minnn/weekday-picker.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/weekday-picker.module.css"
+        }
+      ],
+      "categories": [
+        "choices"
+      ]
+    },
+    {
+      "name": "page-dots",
+      "type": "registry:ui",
+      "title": "Page dots",
+      "description": "Where you are among a few pages.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/page-dots.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/page-dots.tsx"
+        },
+        {
+          "path": "components/minnn/page-dots.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/page-dots.module.css"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "typing-notice",
+      "type": "registry:ui",
+      "title": "Typing notice",
+      "description": "Says who is writing right now.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/typing-notice.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/typing-notice.tsx"
+        },
+        {
+          "path": "components/minnn/typing-notice.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/typing-notice.module.css"
+        }
+      ],
+      "categories": [
+        "messages"
+      ]
+    },
+    {
+      "name": "match-text",
+      "type": "registry:ui",
+      "title": "Match text",
+      "description": "Marks what was searched for inside a text.",
+      "registryDependencies": [
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/match-text.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/match-text.tsx"
+        },
+        {
+          "path": "components/minnn/match-text.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/match-text.module.css"
+        }
+      ],
+      "categories": [
+        "content"
+      ]
+    },
+    {
+      "name": "quiz-question",
+      "type": "registry:ui",
+      "title": "Quiz question",
+      "description": "Pick, check, and learn why.",
+      "registryDependencies": [
+        "@minnn/button",
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/quiz-question.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/quiz-question.tsx"
+        },
+        {
+          "path": "components/minnn/quiz-question.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/quiz-question.module.css"
+        }
+      ],
+      "categories": [
+        "learning"
+      ]
+    },
+    {
+      "name": "post-limits",
+      "type": "registry:ui",
+      "title": "Post limits",
+      "description": "Write once for several places and see where each cuts it off.",
+      "registryDependencies": [
+        "@minnn/foundation",
+        "@minnn/rolling"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/post-limits.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/post-limits.tsx"
+        },
+        {
+          "path": "components/minnn/post-limits.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/post-limits.module.css"
+        }
+      ],
+      "categories": [
+        "social"
+      ]
+    },
+    {
+      "name": "recovery-codes",
+      "type": "registry:ui",
+      "title": "Recovery codes",
+      "description": "One-time codes for the day a phone is lost.",
+      "registryDependencies": [
+        "@minnn/button",
+        "@minnn/copy-button",
+        "@minnn/foundation"
+      ],
+      "files": [
+        {
+          "path": "components/minnn/recovery-codes.tsx",
+          "type": "registry:file",
+          "target": "components/minnn/recovery-codes.tsx"
+        },
+        {
+          "path": "components/minnn/recovery-codes.module.css",
+          "type": "registry:file",
+          "target": "components/minnn/recovery-codes.module.css"
+        }
+      ],
+      "categories": [
+        "security"
+      ]
+    }
+  ]
+}

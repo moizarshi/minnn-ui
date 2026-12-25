@@ -1,0 +1,138 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
+<div class="count-loader" id="count-loader" role="status" aria-label="Loading"></div>
+
+<style>
+.count-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0a0a0a;color:#f2f2f2;overflow:hidden}
+.fg-flag{width:clamp(76px,13vmin,124px);height:auto;overflow:visible;margin-bottom:clamp(64px,14vh,140px)}
+.fg-strip{stroke:none}
+.fg-count{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:16px}   /* the digits sit 16px above the bottom edge */
+.fg-n{display:inline-flex;vertical-align:top;font:400 clamp(88px,min(18vw,26vh),260px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;margin:-.2em 0 -.362em}   /* the digits' baseline sits right on the bottom of the screen */
+.fg-slot{position:relative;display:block;height:1.4em;width:.62em;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.fg-slot.off{width:0;visibility:hidden}   /* unused leading digits are gone, not a ghost zero */
+.fg-cell{position:absolute;inset:0;display:block;height:1.4em;line-height:1.4;font-style:normal;text-align:center}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+function countLoader(root, {
+  minTime = 2.4,                                        // seconds it shows at least
+  onLift = () => {}                                     // called as the cover starts to leave
+} = {}) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const html = document.documentElement, prevOverflow = html.style.overflow;
+  html.style.overflow = 'hidden';
+  gsap.set(root, { autoAlpha: 1, yPercent: 0 });
+
+  const S = 28;                                        // the cloth is S thin strips side by side
+  root.innerHTML = `<svg class="fg-flag" viewBox="106 62 450 330" role="img" aria-label="Loading">
+      <g class="fg-cloth">${Array.from({ length: S }, () => '<polygon class="fg-strip"/>').join('')}</g>
+    </svg>
+    <div class="fg-count" aria-hidden="true"><span class="fg-n">${'<span class="fg-slot"><i class="fg-cell">0</i></span>'.repeat(3)}</span></div>`;
+  const flag = root.querySelector('.fg-flag'), strips = [...root.querySelectorAll('.fg-strip')];
+  const count = root.querySelector('.fg-count'), num = root.querySelector('.fg-n');
+  const slots = [...root.querySelectorAll('.fg-slot')], shown = [-1, -1, -1];
+
+  // the wave: a ripple runs from the left edge to the free end. Each strip of cloth rises and
+  // falls more the further it is from the left edge, and is lit by the way it faces: strips
+  // turning toward you are bright, strips turning away fall into shadow.
+  const L = 430, H = 250, X0 = 116, Y0 = 96, wave = { t: 0, a: 0 };
+  const at = u => {
+    const ph = wave.t * 2.4 - u * 7.2, k = wave.a * u;
+    return { x: X0 + u * L - k * 10 * (1 - Math.cos(ph)),            // the cloth bunches as it waves
+             y: Y0 + k * 26 * Math.sin(ph) + u * 14,                   // and rises and falls, sagging a touch
+             h: H - k * 18 * (1 - Math.cos(ph)) * .5,                  // and shortens where it folds
+             lit: Math.cos(ph) * Math.min(1, wave.a * 1.4 + .15) };     // how it faces the light
+  };
+  const shape = () => {
+    let a = at(0);
+    for (let j = 0; j < S; j++) {
+      const b = at((j + 1) / S), lit = (a.lit + b.lit) / 2, v = Math.round(206 + 36 * lit);
+      strips[j].setAttribute('points', `${a.x},${a.y} ${b.x + .8},${b.y} ${b.x + .8},${b.y + b.h} ${a.x},${a.y + a.h}`);
+      strips[j].setAttribute('fill', `rgb(${v},${v},${v})`);
+      a = b;
+    }
+  };
+  const tick = () => { wave.t += gsap.ticker.deltaRatio() / 60; shape(); };
+  shape(); gsap.ticker.add(tick);
+
+  const state = { p: 0 };
+  const tl = [];
+  // the count travels with its value: 0 sits at the left edge, 100 at the right
+  const write = () => {
+    // blur: each figure melts into the next through a soft blur, the slower digits on the
+    // left taking a beat longer, so the number drifts rather than ticks
+    const v = Math.round(state.p), digits = [Math.floor(v / 100), Math.floor(v / 10) % 10, v % 10];
+    slots[0].classList.toggle('off', v < 100);
+    slots[1].classList.toggle('off', v < 10);
+    if (v === 100 && shown.join('') !== '100') return land();
+    digits.forEach((d, i) => {
+      if (d === shown[i]) return;
+      const first = shown[i] < 0; shown[i] = d;
+      const slot = slots[i], old = slot.lastElementChild, cell = document.createElement('i');
+      [...slot.children].forEach(c => { if (c !== old) { gsap.killTweensOf(c); c.remove(); } });   // only the outgoing figure stays
+      cell.className = 'fg-cell'; cell.textContent = d; slot.appendChild(cell);
+      if (first) { old && old.remove(); return; }
+      const dur = [.5, .4, .3][i];
+      gsap.to(old, { autoAlpha: 0, filter: 'blur(14px)', duration: dur, ease: 'power2.out', onComplete: () => old.remove() });
+      gsap.from(cell, { autoAlpha: 0, filter: 'blur(14px)', duration: dur, ease: 'power2.out' });
+    });
+    const full = parseFloat(getComputedStyle(num).fontSize) * .62 * 3;   // width of '100'
+    const room = Math.max(0, count.clientWidth - full);
+    gsap.set(num, { x: room * state.p / 100 });
+  };
+  const unlock = () => { gsap.ticker.remove(tick); html.style.overflow = prevOverflow; gsap.set(root, { autoAlpha: 0 }); };
+
+  if (reduce) {
+    gsap.ticker.remove(tick); state.p = 100; write();
+    const go = () => { onLift(); unlock(); };
+    document.readyState === 'complete' ? setTimeout(go, 600) : addEventListener('load', () => setTimeout(go, 600), { once: true });
+    return () => { gsap.ticker.remove(tick); html.style.overflow = prevOverflow; root.innerHTML = ''; };
+  }
+
+  // in: the flag is already up; the wind picks up and the count rises
+  tl.push(gsap.to(wave, { a: 1, duration: 1.2, ease: 'sine.inOut' }));
+  tl.push(gsap.from(num, { yPercent: 110, duration: .9, ease: 'expo.out', delay: .3 }));
+
+  // 100 gets its own moment: all three figures come into focus together, left to right,
+  // rising a touch and settling from a slight bloom, so the final number reads as one
+  const land = () => {
+    shown.splice(0, 3, 1, 0, 0);
+    slots.forEach(sl => sl.classList.remove('off'));
+    slots.forEach((slot, i) => {
+      [...slot.children].forEach(c => { gsap.killTweensOf(c);
+        gsap.to(c, { autoAlpha: 0, filter: 'blur(16px)', duration: .35, ease: 'power2.out', onComplete: () => c.remove() }); });
+      const cell = document.createElement('i'); cell.className = 'fg-cell'; cell.textContent = [1, 0, 0][i]; slot.appendChild(cell);
+      gsap.fromTo(cell, { autoAlpha: 0, filter: 'blur(18px)', yPercent: 14, scale: 1.08 },
+        { autoAlpha: 1, filter: 'blur(0px)', yPercent: 0, scale: 1, duration: .9, ease: 'expo.out', delay: .12 + i * .09 });
+    });
+  };
+
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    const figs = slots.map(sl => sl.lastElementChild);
+    tl.push(gsap.timeline({ onComplete: unlock, delay: 1.25 })                                        // 100 holds a moment to be read
+      .to(figs, { autoAlpha: 0, filter: 'blur(16px)', yPercent: -14, duration: .5, ease: 'power2.in', stagger: .06 }, 0)   // then blurs away, left to right
+      .to(wave, { a: 1.8, duration: .5, ease: 'power2.in' }, 0)                                    // a last gust
+      .to(flag, { y: () => -innerHeight * .7, rotation: -8, duration: .9, ease: 'power3.in' }, .1)  // the flag lifts off
+      .add(onLift, .55)
+      .to(root, { yPercent: -100, duration: .8, ease: 'expo.inOut' }, .5));                        // the cover slides up
+  };
+
+  // count: eases to 90 over minTime; once that's done AND the page has loaded, runs to 100
+  let pageLoaded = false, climbed = false;
+  const run = () => { if (!pageLoaded || !climbed) return;
+    tl.push(gsap.to(state, { p: 100, duration: .6, ease: 'sine.inOut', onUpdate: write, onComplete: finish })); };
+  tl.push(gsap.to(state, { p: 90, duration: minTime, ease: 'sine.inOut', delay: .5, onUpdate: write, onComplete: () => { climbed = true; run(); } }));
+  const loaded = () => { pageLoaded = true; run(); };
+  document.readyState === 'complete' ? loaded() : addEventListener('load', loaded, { once: true });
+  const onResize = () => write(); addEventListener('resize', onResize); write();
+
+  return () => {
+    tl.forEach(t => t.kill()); gsap.ticker.remove(tick); removeEventListener('load', loaded); removeEventListener('resize', onResize);
+    html.style.overflow = prevOverflow; root.innerHTML = '';
+  };
+}
+
+countLoader(document.getElementById('count-loader'));
+</script>

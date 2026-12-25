@@ -1,0 +1,151 @@
+<section class="image-trail" id="image-trail" aria-label="Image trail"></section>
+
+<style>
+.image-trail{position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:#0f0f10;cursor:crosshair;
+  --tw:clamp(96px,min(16vw,26vh),220px);touch-action:pan-y}
+.it-img{position:absolute;left:0;top:0;width:var(--tw);aspect-ratio:3/4;margin:calc(var(--tw) * -2 / 3) 0 0 calc(var(--tw) / -2);
+  background:#19191b center/cover no-repeat;border-radius:clamp(8px,calc(var(--tw) * .06),12px);visibility:hidden;will-change:transform,opacity,filter;pointer-events:none}
+.it-hint{position:absolute;left:50%;bottom:clamp(24px,5vh,48px);transform:translateX(-50%);font:400 14px/1.3 Inter,system-ui,sans-serif;color:#a3a3a3;
+  pointer-events:none;transition:opacity .6s cubic-bezier(0.16,1,0.3,1)}
+@media (max-width:720px){.it-hint{bottom:88px}}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+function imageTrail(root, {
+  images = [
+    'assets/frame-loader/set-c-face.jpg', 'assets/frame-loader/set-c-room.jpg', 'assets/frame-loader/set-c-deer.jpg',
+    'assets/frame-loader/set-c-horizon.jpg', 'assets/frame-loader/set-c-back.jpg', 'assets/frame-loader/set-b-cat.jpg',
+    'assets/frame-loader/set-c-man-water.jpg', 'assets/frame-loader/set-c-eye-open.jpg', 'assets/frame-loader/set-08-arch.jpg',
+    'assets/frame-loader/set-c-head-clouds.jpg', 'assets/frame-loader/set-b-cypress.jpg', 'assets/frame-loader/set-c-man-peach.jpg'
+  ],
+  spacing = .42,             // how far the pointer travels between images, as a share of an image's width
+  enter = 'zoom',            // how each image arrives: zoom, deal, pop, rise, spin, unfold
+  exit = 'shrink',           // how each image leaves: shrink, toss, flip, dissolve, drop, fly
+  hold = .12,                // seconds an image stays before it is tossed away
+  hint = 'Move to draw'      // the line at the bottom, gone once you move; '' for none
+} = {}) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pool = Array.from({ length: 16 }, () => {
+    const el = document.createElement('div'); el.className = 'it-img'; el.setAttribute('aria-hidden', 'true');
+    root.append(el); return el;
+  });
+  const tip = document.createElement('p'); tip.className = 'it-hint'; tip.textContent = hint;
+  if (hint) root.append(tip);
+  images.forEach(src => { const im = new Image(); im.src = src; });          // load them all up front, so none pop in empty
+
+  let slot = 0, pic = 0, z = 1, lx = null, ly = null, last = 0, auto = 0, alive = true, user = false;
+  const width = () => pool[0].offsetWidth || 160;
+
+  // the ways an image can arrive; each ends flat and sharp, tipped a touch along the path
+  const rest = (lean, sp, n) => ({ scale: 1 + sp * .18, rotation: lean * 6 + (n - .5) * 6, rotationX: 0, rotationY: 0, xPercent: 0, yPercent: 0, filter: 'blur(0px) brightness(1)' });
+  const enters = {
+    // flips in from the side you came from, like a card dealt onto a table, soft with speed
+    deal: (el, { ux, uy, lean, sp, n }) => gsap.fromTo(el,
+      { scale: .35, rotationY: -ux * 75, rotationX: uy * 60, rotation: lean * 24, xPercent: -ux * 40, yPercent: -uy * 40, filter: `blur(${(4 + sp * 6).toFixed(1)}px) brightness(1.15)` },
+      { ...rest(lean, sp, n), duration: .7, ease: 'expo.out' }),
+    // bursts up from nothing with a springy overshoot
+    pop: (el, { lean, sp, n }) => gsap.fromTo(el, { scale: 0, rotation: lean * -10, filter: 'blur(0px) brightness(1.3)' },
+      { ...rest(lean, sp, n), duration: .55, ease: 'back.out(2.6)' }),
+    // rises up into place from just below, as if surfacing
+    rise: (el, { lean, sp, n }) => gsap.fromTo(el, { yPercent: 45, scale: .9, opacity: 0, rotation: lean * 2, filter: 'blur(6px) brightness(1)' },
+      { ...rest(lean, sp, n), opacity: 1, duration: .6, ease: 'power3.out' }),
+    // whirls in, half a turn the way you are moving, and lands flat
+    spin: (el, { ux, lean, sp, n }) => gsap.fromTo(el, { scale: .2, rotation: (ux >= 0 ? -1 : 1) * 180, filter: 'blur(4px) brightness(1.1)' },
+      { ...rest(lean, sp, n), duration: .75, ease: 'expo.out' }),
+    // unfolds down from its top edge like a flap opening
+    unfold: (el, { lean, sp, n }) => gsap.timeline()
+      .set(el, { transformOrigin: '50% 0%' })
+      .fromTo(el, { rotationX: -86, opacity: 0, scale: 1 + sp * .18, rotation: lean * 6, filter: 'brightness(1.4)' },
+        { ...rest(lean, sp, n), opacity: 1, duration: .65, ease: 'back.out(1.4)' })
+      .set(el, { transformOrigin: '50% 50%' }),
+    // drops onto the surface from above you, big and soft, and lands sharp
+    zoom: (el, { lean, sp, n }) => gsap.fromTo(el, { scale: 1.9, opacity: 0, rotation: lean * -8, filter: 'blur(12px) brightness(1.1)' },
+      { ...rest(lean, sp, n), opacity: 1, duration: .55, ease: 'power3.out' })
+  };
+
+  // the ways an image can leave; each returns a timeline that ends with it gone
+  const exits = {
+    // a small lift, then tossed on with your momentum, arcing down, tipping back and blurring away
+    toss: (el, { tx, ty, ux, n, fall }) => gsap.timeline()
+      .to(el, { yPercent: -7, scale: '+=.04', duration: .14, ease: 'power2.out' })
+      .addLabel('f')
+      .to(el, { x: tx, duration: fall, ease: 'power1.out' }, 'f')
+      .to(el, { y: ty, yPercent: 0, duration: fall, ease: 'power2.in' }, 'f')
+      .to(el, { rotation: `+=${(ux >= 0 ? 1 : -1) * (20 + n * 30)}`, rotationX: -40 - n * 25, scale: .6, duration: fall, ease: 'power2.in' }, 'f')
+      .to(el, { opacity: 0, filter: 'blur(8px) brightness(.9)', duration: fall * .75, ease: 'power1.in' }, `f+=${fall * .15}`),
+    // pulls into its own centre with a quarter turn, quick and tidy
+    shrink: (el, { ux, n }) => gsap.timeline()
+      .to(el, { scale: 0, rotation: `+=${(ux >= 0 ? 1 : -1) * (40 + n * 30)}`, duration: .45, ease: 'back.in(1.8)' })
+      .to(el, { opacity: 0, duration: .15 }, '-=.15'),
+    // turns over on its upright like a card flipped face down, and is gone at edge-on
+    flip: (el, { ux }) => gsap.timeline()
+      .to(el, { rotationY: (ux >= 0 ? 1 : -1) * 90, scale: '-=.08', duration: .42, ease: 'power3.in' })
+      .to(el, { opacity: 0, duration: .16, ease: 'power1.in' }, '-=.16'),
+    // stays where it is and melts: swells a touch while blurring out
+    dissolve: el => gsap.timeline()
+      .to(el, { scale: '+=.12', opacity: 0, filter: 'blur(14px) brightness(1.1)', duration: .6, ease: 'power2.out' }),
+    // lets go and falls straight down under its own weight, tipping forward
+    drop: (el, { wd, n }) => gsap.timeline()
+      .to(el, { y: `+=${wd * (1.6 + n * .4)}`, rotationX: 50, duration: .6, ease: 'power3.in' })
+      .to(el, { opacity: 0, duration: .25, ease: 'power1.in' }, '-=.25'),
+    // shoots on the way you were heading, stretching and thinning out as it goes
+    fly: (el, { ux, uy, wd }) => gsap.timeline()
+      .to(el, { x: `+=${ux * wd * 1.4}`, y: `+=${uy * wd * 1.4}`, scaleX: ux ? 1 + Math.abs(ux) * .4 : 1, scaleY: .7, opacity: 0,
+        filter: 'blur(6px)', duration: .45, ease: 'power3.in' })
+  };
+
+  // drop one image at (x, y), heading (dx, dy)
+  const drop = (x, y, dx, dy) => {
+    const el = pool[slot]; slot = (slot + 1) % pool.length;
+    gsap.killTweensOf(el);
+    el.style.backgroundImage = `url("${images[pic]}")`; pic = (pic + 1) % images.length;
+    const sp = Math.min(1, Math.hypot(dx, dy) / (width() * 1.2));            // 0 slow .. 1 fast
+    const lean = Math.max(-1, Math.min(1, dx / (width() * .6)));
+    gsap.set(el, { visibility: 'visible', zIndex: z++, x, y, opacity: 1, filter: 'brightness(1)', transformPerspective: 900, transformOrigin: '50% 50%', rotationX: 0, rotationY: 0 });
+    if (reduce) { gsap.to(el, { opacity: 0, delay: hold + .4, duration: .01 }); return; }
+    const n = Math.sin(slot * 91.7 + pic * 12.3) * .5 + .5;                 // a steady bit of variety per image
+    const ux = dx / (Math.hypot(dx, dy) || 1), uy = dy / (Math.hypot(dx, dy) || 1), wd = width();
+    const tx = x + ux * wd * (.5 + sp * .9), ty = y + wd * (1.1 + n * .5) + uy * wd * .4, fall = .55 + n * .15;
+    gsap.timeline()
+      .add((enters[enter] || enters.zoom)(el, { ux, uy, lean, sp, n }))
+      .addLabel('out', `+=${hold}`)
+      .add(exits[exit] ? exits[exit](el, { tx, ty, ux, uy, n, fall, wd }) : exits.shrink(el, { tx, ty, ux, uy, n, fall, wd }), 'out')
+      .set(el, { visibility: 'hidden' });
+  };
+  const step = (x, y) => {
+    if (lx === null) { lx = x; ly = y; return; }
+    const dx = x - lx, dy = y - ly;
+    const d = Math.hypot(dx, dy), gap = width() * spacing;
+    if (d < gap) return;
+    // a fast move fills the gap with evenly spaced images (up to 3), so the trail never breaks up
+    const k = Math.min(3, Math.floor(d / gap));
+    for (let j = 1; j <= k; j++) drop(lx + dx * j / k, ly + dy * j / k, dx / k, dy / k);
+    lx = x; ly = y;
+  };
+  const move = e => {
+    const r = root.getBoundingClientRect();
+    if (!user) { user = true; tip.style.opacity = 0; lx = null; }
+    last = performance.now();
+    step(e.clientX - r.left, e.clientY - r.top);
+  };
+  // when nobody is moving, draw a slow figure-of-eight across the middle
+  let t = 0;
+  const tick = (time, dt) => {
+    if (!alive) return;
+    if (performance.now() - last < 1600) return;
+    if (user) { user = false; lx = null; }
+    t += dt / 1000 * .55;
+    const w = root.clientWidth, h = root.clientHeight;
+    step(w / 2 + Math.sin(t) * w * .3, h / 2 + Math.sin(t * 2) * h * .2);
+  };
+  // pause while off screen
+  let on = false;
+  const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; on ? gsap.ticker.add(tick) : gsap.ticker.remove(tick); });
+  io.observe(root);
+  root.addEventListener('pointermove', move);
+  return () => { alive = false; gsap.ticker.remove(tick); io.disconnect(); root.removeEventListener('pointermove', move); gsap.killTweensOf(pool); root.innerHTML = ''; };
+}
+
+imageTrail(document.getElementById('image-trail'));
+</script>

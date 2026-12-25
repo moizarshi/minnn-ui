@@ -1,0 +1,43 @@
+.xs { --size: 20px; }
+.sm { --size: 24px; }
+.md { --size: 32px; }
+.lg { --size: 40px; }
+.xl { --size: 64px; }
+
+.avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--mn-r-full);
+  background: var(--mn-track);
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-meta) / var(--mn-line-meta) var(--mn-font);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+/* Every person has the same lightness and strength, only the hue differs, so none stands out more */
+.person { background: oklch(var(--mn-person) var(--hue)); color: oklch(var(--mn-person-ink) var(--hue)); }
+.avatar:is(.xs, .sm) { font-size: 10px; }
+.avatar:is(.lg, .xl) { font-size: var(--mn-text-body); }
+
+/* Once the sphere is drawn, the plain circle and initials under it step aside */
+.sphere { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.sphere[data-drawn] { opacity: 1; }
+.person:has(.sphere[data-drawn]) { background: none; }
+.person:has(.sphere[data-drawn]) > span { visibility: hidden; }
+
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--mn-base) var(--mn-ease); }
+.photo[data-loaded] { opacity: 1; }
+/* A hairline, so a pale photo still ends somewhere */
+.avatar:has(.photo[data-loaded])::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-text) 12%, transparent); }
+
+/* Each one is cut away around the next, just short of its initials. A real gap, so it works on any background. */
+.group { --lap: calc(var(--size) / 8); display: inline-flex; }
+.group > * + * { margin-left: calc(var(--lap) * -1); }
+.group > :not(:last-child) {
+  mask: radial-gradient(circle at calc(100% + var(--size) / 2 - var(--lap)) 50%, transparent calc(var(--size) / 2 + 1.5px), #000 calc(var(--size) / 2 + 2px));
+}

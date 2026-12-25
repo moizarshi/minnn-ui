@@ -1,0 +1,45 @@
+.list { container-type: inline-size; min-width: 0; margin: 0; padding: 0; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); list-style: none; }
+.list:focus { outline: 0; }
+.item + .item { box-shadow: inset 0 1px 0 var(--mn-line); }
+.row { position: relative; display: flex; align-items: center; gap: var(--mn-3); min-height: 56px; padding: var(--mn-2) 0; box-sizing: border-box; }
+.row > * { position: relative; }
+/* Reaches a little past the words, and stays clear of the lines */
+.row::before { content: ""; position: absolute; inset: 4px -8px; border-radius: var(--mn-r-inner); background: var(--mn-sunken); opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }
+@media (hover: hover) { .row:hover::before { opacity: 0.6; } }
+.row > :not(.aside) { transition: opacity var(--mn-base) var(--mn-ease); }
+.words { display: grid; flex: 1 1 0; min-width: 0; }
+.name, .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); font-variant-numeric: tabular-nums; }
+.row[data-quiet] > :not(.aside) { opacity: 0.56; }
+.aside { display: flex; flex: none; align-items: center; gap: var(--mn-2); }
+.waiting { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border-radius: var(--mn-r-full); background: var(--mn-hatch); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent); color: var(--mn-faint); transition: opacity var(--mn-base) var(--mn-ease); }
+.waiting svg { width: var(--mn-icon); height: var(--mn-icon); fill: var(--mn-ground, var(--mn-surface)); stroke: var(--mn-muted); stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+
+.swap { display: grid; align-items: center; }
+.swap > * { display: flex; grid-area: 1 / 1; align-items: center; justify-content: flex-end; gap: var(--mn-2); opacity: 0; translate: 0 4px; transition: opacity var(--mn-base) var(--mn-ease), translate var(--mn-base) var(--mn-ease); }
+.swap > [data-shown] { opacity: 1; translate: 0; }
+@container (max-width: 480px) {
+  .row { flex-wrap: wrap; padding: var(--mn-3) 0; }
+  .row > .aside { flex: 1 0 100%; padding-left: 44px; box-sizing: border-box; }
+  .aside > .swap { flex: 1; }
+  .aside > .swap > * { justify-content: flex-start; }
+  /* Words of a plain button line up with the name above */
+  .aside > .swap > * > button:first-child { margin-left: -12px; }
+  .row:has(> .aside > [data-short]) { flex-wrap: nowrap; }
+  .row:has(> .aside > [data-short]) > .aside { flex: none; padding: 0; }
+}
+
+.list[data-compact] > .item { box-shadow: none; }
+.list[data-compact] .row { flex-wrap: nowrap; gap: var(--mn-2); min-height: 40px; padding: var(--mn-1) 0; }
+.list[data-compact] .row::before { inset: 0 -4px; }
+.list[data-compact] .words { display: flex; align-items: baseline; gap: var(--mn-2); }
+.list[data-compact] .name { flex: none; max-width: 100%; }
+.list[data-compact] .note { flex: 0 1 auto; min-width: 0; }
+.list[data-compact] .swap > * { gap: var(--mn-1); }
+@container (max-width: 480px) {
+  .list[data-compact] .row { min-height: 48px; }
+  .list[data-compact] .words { display: grid; gap: 0; }
+  .list[data-compact] .row > .aside { flex: none; padding: 0; }
+  .list[data-compact] .aside > .swap > * { justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .swap > * { translate: 0; } }

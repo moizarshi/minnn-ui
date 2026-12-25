@@ -1,0 +1,2 @@
+.panel { position: fixed; z-index: 1000; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; max-width: calc(100vw - var(--mn-4)); max-height: calc(100dvh - var(--mn-4)); padding: var(--mn-4); border-radius: var(--mn-r-panel); outline: 0; background: var(--mn-raised); box-shadow: var(--mn-float); color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+@media (forced-colors: active) { .panel { border: 1px solid ButtonText; } }

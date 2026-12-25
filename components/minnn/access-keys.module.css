@@ -1,0 +1,28 @@
+.root { min-width: 0; margin: 0 calc(var(--mn-2) * -1); padding: 0; list-style: none; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+.row { display: flex; align-items: center; gap: var(--mn-3); min-height: 52px; padding: var(--mn-1) var(--mn-2); box-sizing: border-box; border-radius: var(--mn-r-card); transition: background-color var(--mn-base) var(--mn-ease); }
+.row[data-new] { background: color-mix(in srgb, var(--mn-accent) 10%, transparent); }
+@media (hover: hover) { .row:not([data-new]):hover { background: var(--mn-control); } }
+.icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: var(--mn-r-inner); background: var(--mn-control); }
+.icon > svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); }
+.words { display: grid; flex: 1; min-width: 0; }
+.name, .note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }
+.last { color: var(--mn-text); }
+.secret { color: var(--mn-text); animation: uncover 700ms var(--mn-ease); user-select: all; }
+/* The new key is wiped into view from its first character to its last */
+@keyframes uncover { from { clip-path: inset(0 100% 0 0); filter: blur(4px); } to { clip-path: inset(0); } }
+.end { display: grid; flex: none; justify-items: end; }
+.part { display: flex; grid-area: 1 / 1; gap: var(--mn-1); opacity: 0; translate: 4px 0; transition: opacity var(--mn-fast) var(--mn-ease), translate var(--mn-base) var(--mn-ease); }
+.part[data-shown] { opacity: 1; translate: none; }
+/* Quiet until you reach for it. Then it reddens and the lid lifts */
+.root .remove { color: var(--mn-subtle); transition: color var(--mn-base) var(--mn-ease), background-color var(--mn-base) var(--mn-ease); }
+.root .remove .bin { width: 20px; height: 20px; overflow: visible; }
+.bin path { vector-effect: non-scaling-stroke; }
+.lid { transform-origin: 16px 6px; transition: transform var(--mn-base) var(--mn-ease-spring); }
+.root .remove:focus-visible { color: var(--mn-danger); }
+.remove:focus-visible .lid { transform: translateY(-1px) rotate(10deg); }
+@media (hover: hover) { .root .remove:hover { background: color-mix(in srgb, var(--mn-danger) 10%, transparent); color: var(--mn-danger); } .remove:hover .lid { transform: translateY(-1px) rotate(10deg); } }
+.bin { fill: none; stroke: currentColor; stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+/* Room for two lines all the time, so asking changes nothing around it */
+@media (max-width: 480px) { .row { min-height: 64px; } .end { position: relative; } .part:not([data-shown]) { position: absolute; right: 0; } .note { white-space: normal; text-wrap: pretty; } .secret { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .secret { animation: none; } .part { translate: none; } .lid { transition: none; } }

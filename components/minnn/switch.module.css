@@ -1,0 +1,78 @@
+/* The knob keeps a 4px gap all round. It widens by one step while held and springs across on release. */
+.root {
+  --knob: 16px;
+  --travel: 20px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--mn-3);
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sm { --knob: 12px; --travel: 12px; }
+
+.row { display: flex; flex-direction: row-reverse; justify-content: space-between; }
+
+.control { position: relative; flex: none; }
+
+/* Invisible, but it is what gets clicked and focused. It reaches past the track for an easier target. */
+.input {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--mn-2) * -1);
+  width: calc(100% + var(--mn-4));
+  height: calc(100% + var(--mn-4));
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.track {
+  display: block;
+  width: calc(var(--knob) + var(--travel) + var(--mn-2));
+  padding: var(--mn-1);
+  border-radius: var(--mn-r-full);
+  background: var(--mn-track);
+  box-shadow: inset 0 0 0 1px var(--mn-line-strong), var(--mn-well);
+  transition: background-color var(--mn-base) var(--mn-ease), box-shadow var(--mn-base) var(--mn-ease);
+}
+
+.knob {
+  display: block;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: var(--mn-r-full);
+  background: #ffffff;
+  box-shadow: var(--mn-knob);
+  transition:
+    translate var(--mn-slow) var(--mn-ease-spring),
+    width var(--mn-base) var(--mn-ease-spring);
+}
+
+.input:checked + .track { background: var(--mn-accent); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), var(--mn-well); }
+.input:checked + .track .knob { translate: var(--travel); }
+
+.root:active .input:not(:disabled) + .track .knob { width: calc(var(--knob) + var(--mn-1)); }
+.root:active .input:checked:not(:disabled) + .track .knob { translate: calc(var(--travel) - var(--mn-1)); }
+
+@media (hover: hover) {
+  .root:hover .input:not(:checked, :disabled) + .track { background: var(--mn-track-hover); }
+}
+
+.input:focus-visible + .track { outline: 2px solid var(--mn-focus); outline-offset: 2px; }
+
+/* Lines the first line of text up with the middle of the track */
+.text { display: grid; padding-top: calc((var(--knob) + var(--mn-2) - var(--mn-line-body)) / 2); }
+.description { color: var(--mn-muted); }
+
+.root:has(.input:disabled) { cursor: not-allowed; }
+.root:has(.input:disabled) > * { opacity: 0.45; }
+
+@media (forced-colors: active) {
+  .track { border: 1px solid ButtonText; }
+  .knob { background: ButtonText; }
+  .input:checked + .track { background: Highlight; }
+}

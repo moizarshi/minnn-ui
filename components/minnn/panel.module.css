@@ -1,0 +1,25 @@
+/* The panel keeps 4px at its sides. Rows and cards use it as their margin, and add 12px so all text starts at 16. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--mn-1);
+  border-radius: var(--mn-r-panel);
+  background: var(--mn-surface);
+  box-shadow: var(--mn-panel-edge);
+  color: var(--mn-muted);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+}
+.head { display: flex; align-items: center; gap: var(--mn-2); min-height: 40px; padding: 0 var(--mn-3); }
+.icon { display: grid; flex: none; place-items: center; width: 20px; color: var(--mn-faint); }
+.icon svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); stroke-width: var(--mn-icon-stroke); }
+.title { flex: 1; min-width: 0; margin: 0; font: inherit; }
+.aside { flex: none; color: var(--mn-subtle); font-size: var(--mn-text-body); line-height: var(--mn-line-body); }
+
+.text { display: grid; gap: var(--mn-5); padding: var(--mn-1) var(--mn-3) var(--mn-3); text-wrap: pretty; }
+.text p { margin: 0; }
+.text strong { color: var(--mn-text); font-weight: var(--mn-weight-medium); }
+
+.card { min-width: 0; border-radius: var(--mn-r-card); background: var(--mn-raised); box-shadow: var(--mn-lift); }
+
+.icon svg * { vector-effect: non-scaling-stroke; }

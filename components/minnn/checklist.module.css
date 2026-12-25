@@ -1,0 +1,42 @@
+.list {
+  margin: 0;
+  padding: 0;
+  color: var(--mn-text);
+  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  letter-spacing: var(--mn-tracking);
+  list-style: none;
+}
+.item { position: relative; margin: 0 var(--mn-3); }
+.item + .item::before { position: absolute; inset: 0 0 auto; height: 1px; background: var(--mn-line); content: ""; }
+.task { position: relative; display: flex; align-items: center; gap: var(--mn-2); min-height: 40px; padding: var(--mn-1) 0; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+.circle {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 calc(var(--mn-1) / 2);
+  border-radius: var(--mn-r-full);
+  background: var(--mn-field);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-text) var(--mn-outline), transparent);
+  transition: background-color var(--mn-fast) var(--mn-ease), box-shadow var(--mn-fast) var(--mn-ease), scale var(--mn-base) var(--mn-ease-spring);
+}
+.circle svg { display: block; fill: none; stroke: var(--mn-raised); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.input:checked ~ .circle { background: var(--mn-subtle); box-shadow: var(--mn-cap); }
+.input:checked ~ .circle svg { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--mn-base) var(--mn-ease) 60ms; }
+.task:active .input:enabled ~ .circle { scale: 0.9; }
+
+/* The line is drawn as a background, so it runs along every row of a long task */
+.words { flex: 1; min-width: 0; }
+.label {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat;
+  overflow-wrap: anywhere;
+  transition: background-size var(--mn-slow) var(--mn-ease), color var(--mn-base) var(--mn-ease);
+}
+.input:checked ~ .words .label { background-size: 100% 1px; color: var(--mn-subtle); }
+.aside { display: flex; flex: none; align-items: center; gap: var(--mn-2); color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }
+
+@media (hover: hover) { .task:hover .input:enabled:not(:checked) ~ .circle { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mn-text) 80%, transparent); } }
+.input:focus-visible ~ .circle { outline: 2px solid var(--mn-focus); outline-offset: 2px; }
+.task:has(.input:disabled) { cursor: not-allowed; opacity: 0.6; }
+@media (forced-colors: active) { .circle { border: 1px solid ButtonText; } .circle svg { stroke: ButtonText; } }

@@ -1,0 +1,97 @@
+<section class="box-reveal" id="box-reveal">
+    <div class="mf-stick">
+      <div class="mf-body">
+        <p>We keep the studio small on purpose.</p>
+        <p>No long meetings. No chains of sign-off. No waiting around. Just a few people who sketch early, test often, and are happy to start over when something better shows up.</p>
+        <p>Everyone stays close to the work. Everyone covers more than one role. That is how projects stay light, honest, and moving.</p>
+        <p>Make the thing. Then make it better.</p>
+      </div>
+    </div>
+  </section>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+.box-reveal{position:relative;height:300vh;background:#0a0a0a;--mf-ink:#f5f5f5;--mf-dim:#2e2e2e}
+:root[data-theme="light"] .box-reveal{background:#fafafa;--mf-ink:#111;--mf-dim:#d6d6d6}
+.mf-stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:24px;overflow:hidden}
+.mf-body{max-width:900px;text-align:center;display:grid;gap:clamp(18px,min(4.2vw,5svh),56px)}
+.mf-body p{font:400 clamp(18px,max(3.1vw,3.3svh),44px)/1.22 Inter,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.mf-wd{white-space:nowrap}
+.mf-c{--h:hsl(var(--hh) 85% 64%)}
+:root[data-theme="light"] .mf-c{--h:hsl(var(--hh) 85% 45%)}   /* deeper colours so they read on a light background */
+/* each character as the reading point passes: faint, then a coloured block, then a coloured letter, then plain */
+.mf-c{display:inline-block;color:var(--mf-dim);transition:color .9s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1),filter .45s,opacity .45s}
+.mf-c.mf-hue{color:var(--h);transition:transform .45s cubic-bezier(.16,1,.3,1),filter .45s,opacity .45s}
+.mf-c.mf-blk{transition:none}
+/* the run ahead of the reading point: coloured letters, each in a thin box of its colour that closes in
+   around it. --t runs 0 → 1 across the run (set from the scroll), so it eases in rather than popping */
+.mf-c.mf-blk{color:color-mix(in srgb,var(--h) calc(25% + 75%*var(--t,0)),var(--mf-dim));outline:1px solid color-mix(in srgb,var(--h) calc(var(--t,0)*100%),transparent);outline-offset:calc((1 - var(--t,0))*.18em - .04em);border-radius:2px}
+.mf-c.mf-ink{color:var(--mf-ink)}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+function boxReveal(root, {
+  lead = 14,                                            // boxed letters that run ahead of the reading point
+  hold = 30,                                            // letters that stay coloured behind them
+  smooth = 7                                            // how quickly it catches up with the scroll
+} = {}) {
+  const stick = root.querySelector('.mf-stick');
+  const chars = [];
+  // split each paragraph into words (kept together so lines wrap as before) and characters
+  root.querySelectorAll('.mf-body p').forEach(p => {
+    const parts = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    parts.forEach((w, i) => {
+      const wd = document.createElement('span'); wd.className = 'mf-wd';
+      for (const ch of w) {
+        const c = document.createElement('span'); c.className = 'mf-c'; c.textContent = ch;
+        const k = chars.length;
+        c.style.setProperty('--hh', ((k * 4 + Math.random() * 60) % 360).toFixed(0));   // hues drift along the text
+        wd.append(c); chars.push(c);
+      }
+      p.append(wd); if (i < parts.length - 1) p.append(' ');
+    });
+  });
+  const n = chars.length, state = new Array(n).fill('');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const st = { f: 0, aim: 0 };
+
+  // scroll → how far the reading point has got, in characters; the last bit of scroll leaves it all plain
+  const aim = () => {
+    const r = root.getBoundingClientRect(), span = root.offsetHeight - stick.clientHeight;
+    st.aim = clamp(-r.top / (span * .85)) * (n + lead + hold + 1) - 1;   // at the very top nothing has started yet
+  };
+  const paint = () => {
+    const head = Math.floor(st.f);
+    for (let i = 0; i < n; i++) {
+      const age = head - i;                             // how long ago the reading point reached it, in characters
+      const want = age < 0 ? '' : still ? 'mf-ink' : age < lead ? 'mf-blk' : age < lead + hold ? 'mf-hue' : 'mf-ink';
+      if (want !== state[i]) {
+        if (state[i]) chars[i].classList.remove(state[i]);
+        if (want) chars[i].classList.add(want);
+        state[i] = want;
+      }
+      if (want === 'mf-blk') {                                                // how far through the run, for the easing
+        const t = Math.round(clamp((st.f - i) / lead) * 50) / 50;
+        if (chars[i]._t !== t) { chars[i]._t = t; chars[i].style.setProperty('--t', t); }
+      }
+    }
+  };
+  const tick = () => {
+    const d = st.aim - st.f;
+    if (Math.abs(d) < .01) return;
+    st.f += d * Math.min(1, gsap.ticker.deltaRatio() / 60 * smooth);
+    paint();
+  };
+  addEventListener('scroll', aim, { passive: true });
+  addEventListener('resize', aim);
+  gsap.ticker.add(tick);
+  aim(); st.f = st.aim; paint();
+
+  return () => { gsap.ticker.remove(tick); removeEventListener('scroll', aim); removeEventListener('resize', aim); };
+}
+
+boxReveal(document.getElementById('box-reveal'));
+</script>
