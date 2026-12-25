@@ -152,6 +152,7 @@ Prefer to copy? Every file is in [`components/minnn`](./components/minnn) and [`
 
 Point Claude Code, Cursor, Codex or any MCP client at the minnn registry and ask for what you need, for example "add a settings page with a segmented control and a slider". Setup takes a minute: [minnn.site/mcp](https://minnn.site/mcp).
 
+<!-- pieces:start -->
 ## Free components
 
 | Component | Name | What it does |
@@ -235,10 +236,13 @@ These come along by themselves when a component needs them.
 | `days` | Counts and writes days, for plans and due dates. |
 | `person-row` | The row shared by the team components. |
 
+<!-- pieces:end -->
+
 ## Web interactions
 
 Three free GSAP interactions for marketing sites, each in React, Vue and plain HTML, in [`web-interactions`](./web-interactions).
 
+<!-- web:start -->
 <table>
 <tr>
 <td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-image-trail"><img alt="Image trail" src="./.github/assets/web/image-trail.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-image-trail"><b>Image trail</b></a></td>
@@ -246,6 +250,7 @@ Three free GSAP interactions for marketing sites, each in React, Vue and plain H
 <td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-count-loader"><img alt="Count loader" src="./.github/assets/web/count-loader.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-count-loader"><b>Count loader</b></a></td>
 </tr>
 </table>
+<!-- web:end -->
 
 ## Minnn Pro
 
