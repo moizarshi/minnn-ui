@@ -245,9 +245,9 @@ These come along by themselves when a component needs them.
 <!-- web:start -->
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-image-trail"><img alt="Image trail" src="./.github/assets/web/image-trail.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-image-trail"><b>Image trail</b></a></td>
-<td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-box-reveal"><img alt="Box reveal" src="./.github/assets/web/box-reveal.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-box-reveal"><b>Box reveal</b></a></td>
 <td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-count-loader"><img alt="Count loader" src="./.github/assets/web/count-loader.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-count-loader"><b>Count loader</b></a></td>
+<td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-box-reveal"><img alt="Box reveal" src="./.github/assets/web/box-reveal.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-box-reveal"><b>Box reveal</b></a></td>
+<td width="33%" valign="top"><a href="https://minnn.site/web-interactions/web-image-trail"><img alt="Image trail" src="./.github/assets/web/image-trail.webp" width="100%"></a><br><a href="https://minnn.site/web-interactions/web-image-trail"><b>Image trail</b></a></td>
 </tr>
 </table>
 <!-- web:end -->
