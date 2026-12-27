@@ -64,6 +64,8 @@
   text-underline-offset: 4px;
   transition: text-decoration-color var(--mn-fast) var(--mn-ease);
 }
+/* Words are short, so what can be pressed is a little taller */
+.link::after { content: ""; position: absolute; inset: -4px 0; }
 
 @media (hover: hover) {
   .primary:hover { background-color: var(--mn-primary-hover); }
