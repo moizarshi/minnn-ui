@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from "react";
+import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type CSSProperties, type MouseEvent, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { fade, press } from "@/lib/minnn/motion";
 import styles from "./menu.module.css";
@@ -12,6 +12,10 @@ export type MenuItem = {
   icon?: ReactNode;
   /** Shown at the end of the row. It does not listen for the keys. */
   shortcut?: string;
+  /** For a choice: the one that is on has a tick at the end. */
+  checked?: boolean;
+  /** How the label itself looks, for a list of fonts or text styles. */
+  look?: CSSProperties;
   /** For anything that removes something. */
   danger?: boolean;
   disabled?: boolean;
@@ -187,7 +191,8 @@ export function MenuList({ items, align, id, labelledBy, anchor, first, close, a
           key={i}
           ref={(node) => { rows.current[i] = node; }}
           id={`${id}-${i}`}
-          role="menuitem"
+          role={item.checked === undefined ? "menuitem" : "menuitemcheckbox"}
+          aria-checked={item.checked}
           aria-disabled={item.disabled || undefined}
           className={styles.item}
           data-danger={item.danger || undefined}
@@ -195,8 +200,9 @@ export function MenuList({ items, align, id, labelledBy, anchor, first, close, a
           onClick={() => choose(i)}
         >
           {item.icon && <span className={styles.icon}>{item.icon}</span>}
-          <span className={styles.label}>{item.label}</span>
+          <span className={styles.label} style={item.look}>{item.label}</span>
           {item.shortcut && <span className={styles.shortcut}>{item.shortcut}</span>}
+          {item.checked !== undefined && <svg className={styles.tick} viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 8.500 3 3 6-7" /></svg>}
         </div>
       ) : <div key={i} role="separator" className={styles.line} />)}
     </motion.div>,

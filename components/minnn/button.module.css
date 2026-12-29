@@ -6,7 +6,7 @@
   margin: 0;
   border: 0;
   border-radius: var(--mn-r-control);
-  font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
+  font: var(--mn-weight-name) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
   letter-spacing: var(--mn-tracking);
   white-space: nowrap;
   cursor: pointer;
@@ -121,7 +121,7 @@
   height: var(--mn-icon);
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: var(--mn-icon-stroke);
   stroke-linecap: round;
 }
 .spinner circle { opacity: 0.25; }

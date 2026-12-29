@@ -29,7 +29,7 @@
 .lead { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--mn-faint); transition: color var(--mn-fast) var(--mn-ease); }
 .lead > svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); stroke-width: var(--mn-icon-stroke); }
 .words { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; gap: 0 var(--mn-2); min-width: 0; }
-.title { color: var(--mn-text); }
+.title { font-weight: var(--mn-weight-name); color: var(--mn-text); }
 .notes { display: contents; }
 .note,
 .aside { color: var(--mn-subtle); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }

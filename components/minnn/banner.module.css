@@ -7,7 +7,7 @@
 .icon * { vector-effect: non-scaling-stroke; }
 .root[data-tone="neutral"] .icon { color: var(--mn-faint); }
 .words { flex: 1; min-width: 0; }
-.title { font-weight: 600; overflow-wrap: anywhere; }
+.title { font-weight: var(--mn-weight-medium); overflow-wrap: anywhere; }
 .text { color: var(--mn-muted); text-wrap: pretty; }
 .action,
 .close { flex: none; margin: -4px 0; translate: 0 -2px; }

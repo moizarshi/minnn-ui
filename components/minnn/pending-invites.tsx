@@ -48,7 +48,7 @@ export function PendingInvites({ invites, onResend, onCancel, now, className }: 
                     <span className={styles.track} aria-hidden="true"><span style={{ scale: `${Math.max(0, Math.min(1, left / span))} 1` }} /></span>
                   </span>
                   <Button size="sm" variant={left < 0 ? "secondary" : "ghost"} className={styles.resend} disabled={fresh} aria-label={fresh ? `Sent to ${one.email} today` : `Send again to ${one.email}`} onClick={() => onResend(one.email)}>{fresh ? "Sent" : "Resend"}</Button>
-                  <Button size="sm" variant="ghost" iconOnly aria-label={`Cancel the invite to ${one.email}`} onClick={() => onCancel(one.email, true)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.500 4.500 7 7m0-7-7 7" /></svg></Button>
+                  <Button size="sm" variant="ghost" iconOnly aria-label={`Cancel the invite to ${one.email}`} onClick={() => onCancel(one.email, true)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" style={{ strokeWidth: "var(--mn-icon-stroke)" }} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m4.500 4.500 7 7m0-7-7 7" /></svg></Button>
                 </>
                 <><span className={styles.off}>Cancelled</span><Button size="sm" variant="ghost" aria-label={`Undo for ${one.email}`} onClick={() => onCancel(one.email, false)}>Undo</Button></>
               </Swap>

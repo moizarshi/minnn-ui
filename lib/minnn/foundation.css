@@ -17,7 +17,7 @@
   --mn-track: #c9d0cc; /* switch, slider and progress tracks */
   --mn-track-hover: #bac3be;
   --mn-line: rgb(16 48 38 / 0.1);
-  --mn-line-strong: rgb(16 48 38 / 0.2);
+  --mn-line-strong: rgb(16 48 38 / 0.2); /* around a field */
   --mn-outline: 56%; /* how much of the text colour is in the outline of an empty checkbox or radio */
 
   /* Colour: text */
@@ -26,7 +26,7 @@
   --mn-subtle: #55605b;
 
   --mn-faint: #76817b; /* icons, separators and dots. Too light for words */
-  --mn-lift: 0 0 0 1px rgb(16 48 38 / 0.07), 0 1px 1px rgb(16 48 38 / 0.05), 0 2px 4px -1px rgb(16 48 38 / 0.09); /* the white card on a panel */
+  --mn-lift: 0 0 0 1px rgb(16 48 38 / 0.1), 0 1px 2px rgb(16 48 38 / 0.04); /* one fine line round a card, the same as the lines inside it */
   /* Finish. One pixel each, so things look made rather than cut out */
   --mn-panel-edge: inset 0 0 0 1px rgb(16 48 38 / 0.04);
   --mn-cap: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -1px 0 rgb(0 0 0 / 0.14); /* solid colours: light above, shade below */
@@ -57,6 +57,9 @@
   --mn-field: #ffffff; /* what you type in or tick */
   --mn-field-hover: #ffffff;
   --mn-control-edge: inset 0 0 0 1px rgb(16 48 38 / 0.08), inset 0 -1px 0 rgb(16 48 38 / 0.06);
+  /* A switch with a few choices: a fine line round it, and one round the part you chose */
+  --mn-track-edge: inset 0 0 0 1px rgb(16 48 38 / 0.1);
+  --mn-segment-edge: 0 0 0 1px rgb(16 48 38 / 0.12), 0 1px 2px rgb(16 48 38 / 0.08);
 
   /* Colour: meaning. Only for data and state, never for decoration */
   --mn-accent: #2c8f40; /* switched on, selected */
@@ -85,20 +88,26 @@
   --mn-person: 89% 0.05; /* avatars: lightness and strength, the hue comes from the name */
   --mn-person-ink: 40% 0.08;
 
-  /* Load Instrument Sans in 400 and 600, from Google Fonts or your own files.
-     Type: 14 for content, 12 for meta, 16 for a title, 24 for a figure */
-  --mn-font: "Instrument Sans", "Inter", system-ui, sans-serif;
+  /* Load Inter in 400, 500 and 600, from Google Fonts or your own files.
+     Type: 13 for all words, 15 for a title, 22 for a figure. Colour and weight tell words apart, not more sizes.
+     These first sizes are for a phone, where words and corners are larger. The ones for a wide screen are at the end */
+  --mn-font: "Inter", system-ui, sans-serif;
+  --mn-note: var(--mn-muted); /* the line that explains a name. --mn-subtle makes it quieter */
+
   --mn-text-meta: 12px;
   --mn-text-body: 14px;
   --mn-text-title: 16px;
+  --mn-text-head: var(--mn-text-title); /* the title of a card */
   --mn-text-figure: 24px;
   --mn-line-meta: 16px;
   --mn-line-body: 20px;
   --mn-line-title: 24px;
   --mn-line-figure: 32px;
   --mn-weight: 400;
-  --mn-weight-medium: 600;
-  --mn-tracking: 0.01em;
+  --mn-weight-medium: 500;
+  --mn-weight-name: 500; /* names in rows and key figures. 400 makes them quieter */
+  --mn-weight-head: 500; /* the small title over a chart */
+  --mn-tracking: 0em; /* Inter is already wide, so words need no extra room */
   --mn-tracking-figure: -0.01em; /* large figures sit closer */
 
   /* Space: 4px grid. The number is how many 4px steps. Use these for every padding, margin and gap */
@@ -113,24 +122,29 @@
   --mn-12: 48px;
   --mn-16: 64px;
 
+  --mn-card-pad: var(--mn-4); /* the room inside a card */
+
   /* Control heights */
   --mn-h-sm: 32px;
   --mn-h-md: 36px;
   --mn-h-lg: 44px;
 
-  /* Radius: 12 for buttons, menus and cards, 8 inside a rounded parent, 16 for panels */
+  /* Radius: 12 for cards and 16 for panels. Buttons and fields 8, and 6 inside them. On a phone, where they are taller, 12 and 8 */
   --mn-r-control: 12px;
   --mn-r-inner: 8px;
   --mn-r-card: 12px;
   --mn-r-panel: 16px;
   --mn-r-full: 999px;
+  --mn-r-segment: calc(var(--mn-r-control) - var(--mn-1)); /* the part you chose follows the frame round it */
 
-  /* Icons: one thin line, two sizes. 18 beside a 14px title or row, 16 inside controls, badges and small text.
+  /* Icons: one thin line, two sizes. 16 in rows and controls, 18 in the menu and the bar of a page. The one
+     in front of a title or a row is 18 on a phone.
      Beside text they sit in a 20px space, 8px from the words.
      faint when they only label, subtle inside a control, the text colour when they are the button */
   --mn-icon: 16px;
   --mn-icon-lead: 18px;
-  --mn-icon-stroke: 1.5; /* in real pixels, whatever size the icon was drawn at */
+  --mn-icon-bar: 18px;
+  --mn-icon-stroke: 1; /* in real pixels, whatever size the icon was drawn at */
 
   /* Motion: the same feel as motion.ts, for plain CSS */
   --mn-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -142,25 +156,27 @@
 
 .dark,
 [data-theme="dark"] {
-  --mn-bg: #121212;
-  --mn-surface: #181818;
-  --mn-side: #0d0d0d;
+  /* In clear steps: the menu lowest, then the page, a panel, a card, and the row you are on.
+     Lines are one step lighter than a card, so they never sink into it */
+  --mn-bg: #151515;
+  --mn-surface: #1b1b1b;
+  --mn-side: #070707;
   --mn-side-edge: rgb(255 255 255 / 0.07);
   --mn-raised: #222222;
-  --mn-sunken: #2b2b2b;
+  --mn-sunken: #303030;
   --mn-segment: #606060;
   --mn-track: #484848;
   --mn-track-hover: #606060;
-  --mn-line: rgb(255 255 255 / 0.04);
-  --mn-line-strong: rgb(255 255 255 / 0.07);
+  --mn-line: #343434;
+  --mn-line-strong: #383838;
   --mn-outline: 40%;
 
-  --mn-text: #eeeeee;
-  --mn-muted: #b4b4b4;
-  --mn-subtle: #9c9c9c;
+  --mn-text: #fafafa;
+  --mn-muted: #adadad;
+  --mn-subtle: #929292;
 
   --mn-faint: #7a7a7a;
-  --mn-lift: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 0 0 1px rgb(255 255 255 / 0.03), 0 1px 4px rgb(0 0 0 / 0.3);
+  --mn-lift: inset 0 0 0 1px #343434;
   --mn-panel-edge: inset 0 0 0 1px rgb(255 255 255 / 0.018);
   --mn-cap: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.16);
   --mn-well: inset 0 1px 2px rgb(0 0 0 / 0.28);
@@ -187,7 +203,10 @@
   --mn-cell-hover: rgb(255 255 255 / 0.11);
   --mn-field: #222222;
   --mn-field-hover: #2b2b2b;
-  --mn-control-edge: inset 0 0 0 1px rgb(255 255 255 / 0.02), inset 0 1px 0 rgb(255 255 255 / 0.03);
+  --mn-control-edge: inset 0 0 0 1px rgb(255 255 255 / 0.03), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --mn-track-edge: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --mn-segment-edge: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  --mn-note: var(--mn-muted);
 
   --mn-accent: #2c8f40;
   --mn-danger: oklch(72% 0.18 23);
@@ -207,6 +226,28 @@
   --mn-bone-light: rgb(255 255 255 / 0.12);
   --mn-person: 38% 0.05;
   --mn-person-ink: 90% 0.05;
+}
+
+/* On a lighter row, the one you are on, the quiet words step up so they stay easy to read */
+:is(.dark, [data-theme="dark"]) :is([aria-current], [aria-selected="true"], [aria-pressed="true"]) { --mn-subtle: var(--mn-muted); }
+
+/* A wide screen: smaller words, lower controls with smaller corners, more room inside a card */
+@media (min-width: 861px) {
+  :root,
+  [data-theme="light"] {
+    --mn-text-meta: 13px;
+    --mn-text-body: 13px;
+    --mn-text-title: 15px;
+    --mn-text-figure: 22px;
+    --mn-line-figure: 28px;
+    --mn-card-pad: var(--mn-5);
+    --mn-h-sm: 28px;
+    --mn-h-md: 32px;
+    --mn-h-lg: 36px;
+    --mn-r-control: 8px;
+    --mn-r-inner: 6px;
+    --mn-icon-lead: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

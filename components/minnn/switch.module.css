@@ -66,6 +66,7 @@
 
 /* Lines the first line of text up with the middle of the track */
 .text { display: grid; padding-top: calc((var(--knob) + var(--mn-2) - var(--mn-line-body)) / 2); }
+.text > :first-child:not(:only-child) { font-weight: var(--mn-weight-name); }
 .description { color: var(--mn-muted); }
 
 .root:has(.input:disabled) { cursor: not-allowed; }

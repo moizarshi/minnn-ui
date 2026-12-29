@@ -9,7 +9,7 @@
   padding: var(--mn-1);
   border-radius: var(--mn-r-control);
   background: var(--mn-sunken);
-  box-shadow: var(--mn-panel-edge), var(--mn-well);
+  box-shadow: var(--mn-track-edge, var(--mn-panel-edge), var(--mn-well));
   color: var(--mn-muted);
   font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font);
   letter-spacing: var(--mn-tracking);
@@ -23,9 +23,9 @@
   position: absolute;
   inset: var(--mn-1) auto var(--mn-1) var(--mn-1);
   width: calc((100% - var(--mn-2)) / var(--count));
-  border-radius: var(--mn-r-inner);
+  border-radius: var(--mn-r-segment, var(--mn-r-inner));
   background: var(--mn-segment);
-  box-shadow: 0 0 0 1px var(--mn-line), var(--mn-lift);
+  box-shadow: var(--mn-segment-edge, 0 0 0 1px var(--mn-line), var(--mn-lift));
   translate: calc(var(--at) * 100%);
   transition: translate var(--mn-base) var(--mn-ease);
 }
@@ -37,7 +37,7 @@
   place-items: center;
   overflow: hidden;
   padding: 0 var(--mn-3);
-  border-radius: var(--mn-r-inner);
+  border-radius: var(--mn-r-segment, var(--mn-r-inner));
   text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: none;

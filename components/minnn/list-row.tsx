@@ -28,13 +28,15 @@ export type ListRowProps = {
   action?: ReactNode;
   /** Makes the whole row a button. */
   onSelect?: () => void;
+  /** What the button is called, when the title is more than words. */
+  label?: string;
   className?: string;
 };
 
-export function ListRow({ title, lead, notes = [], aside, amount, action, onSelect, className }: ListRowProps) {
+export function ListRow({ title, lead, notes = [], aside, amount, action, onSelect, label, className }: ListRowProps) {
   return (
     <li className={cx(styles.row, className)}>
-      {onSelect && <button type="button" className={styles.press} aria-label={typeof title === "string" ? title : undefined} onClick={onSelect} />}
+      {onSelect && <button type="button" className={styles.press} aria-label={label ?? (typeof title === "string" ? title : undefined)} onClick={onSelect} />}
       {lead != null && <span className={styles.lead}>{lead}</span>}
       <span className={styles.words}>
         <span className={styles.title}>{title}</span>

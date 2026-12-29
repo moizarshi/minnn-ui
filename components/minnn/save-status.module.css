@@ -1,12 +1,17 @@
-.root { display: inline-flex; align-items: center; gap: var(--mn-2); height: 20px; color: var(--mn-muted); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); white-space: nowrap; }
-.root > svg { flex: none; width: var(--mn-icon-lead); height: var(--mn-icon-lead); fill: none; stroke: currentColor; stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; color: var(--mn-subtle); }
-.root path { vector-effect: non-scaling-stroke; }
-.tick, .write, .bad { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }
-[data-state="saved"] .tick, [data-state="edited"] .write, [data-state="failed"] .bad { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--mn-slow) var(--mn-ease), opacity 1ms; }
+.root { display: inline-flex; align-items: center; gap: var(--mn-1); height: 20px; color: var(--mn-muted); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); white-space: nowrap; }
+.root > svg { flex: none; width: var(--mn-icon); height: var(--mn-icon); fill: none; stroke: currentColor; stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; color: var(--mn-subtle); }
+/* One ring for every state: open while something waits, turning while it saves, closed when it is safe */
+.ring { stroke-dasharray: 1.02 1; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray var(--mn-slow) var(--mn-ease); }
+[data-state="edited"] .ring { stroke-dasharray: 0.72 1; }
+[data-state="saving"] .ring { stroke-dasharray: 0.28 1; animation: turn 700ms linear infinite; }
+@keyframes turn { to { transform: rotate(270deg); } }
+.tick, .bad { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }
+[data-state="saved"] .tick, [data-state="failed"] .bad { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--mn-slow) var(--mn-ease) 100ms, opacity 1ms 100ms; }
 [data-state="saved"] .tick { stroke: var(--mn-success); }
-/* The lines are written over and over while it saves */
-[data-state="saving"] .write { opacity: 1; animation: write 1.200s var(--mn-ease) infinite; }
-@keyframes write { 60% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+/* Room for the longer word, so nothing beside it moves */
+.says { display: grid; }
+.says > *, .says::after { grid-area: 1 / 1; }
+.says::after { content: attr(data-widest) / ""; visibility: hidden; }
 .words { display: inline-block; animation: in var(--mn-slow) var(--mn-ease); }
 @keyframes in { from { opacity: 0; filter: blur(4px); } }
 [data-state="failed"] { color: var(--mn-danger); }
@@ -14,4 +19,4 @@
 .retry { margin: 0; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 4px; color: var(--mn-text); text-decoration: underline 1px var(--mn-faint); text-underline-offset: 4px; }
 .retry:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: 2px; }
 @media (hover: hover) { .retry:hover { text-decoration-color: currentColor; } }
-@media (prefers-reduced-motion: reduce) { [data-state="saving"] .write { stroke-dashoffset: 0; animation: none; } .words { animation: none; } }
+@media (prefers-reduced-motion: reduce) { [data-state="saving"] .ring { animation: none; } .words { animation: none; } }

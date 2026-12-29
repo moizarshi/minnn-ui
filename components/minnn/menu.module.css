@@ -35,6 +35,11 @@
 .item[data-danger] .icon { color: inherit; }
 .icon svg { width: var(--mn-icon); height: var(--mn-icon); stroke-width: var(--mn-icon-stroke); }
 .label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Its room is always kept, so every row of a list of choices is as wide */
+.tick { flex: none; width: var(--mn-icon); height: var(--mn-icon); margin-left: var(--mn-4); fill: none; stroke: currentColor; stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.item[aria-checked="true"] .tick { opacity: 1; }
+.item[aria-checked="false"] { color: var(--mn-muted); }
+.item[aria-checked="false"]:hover { color: var(--mn-text); }
 .shortcut { flex: none; margin-left: var(--mn-6); color: var(--mn-subtle); }
 .line { height: 1px; margin: var(--mn-1) var(--mn-2); background: var(--mn-line-strong); }
 @media (forced-colors: active) { .list { border: 1px solid ButtonText; } .mark { background: Highlight; } }

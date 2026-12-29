@@ -9,8 +9,8 @@
 .divided .foot::before { content: ""; position: absolute; top: 0; right: var(--mn-3); left: var(--mn-3); height: 1px; background: var(--mn-line); }
 .foot { position: relative; display: flex; }
 .list { margin: 0; }
-.row { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: start; padding: 0 var(--mn-3); }
-.label { padding: calc((40px - var(--mn-line-body)) / 2) 0; color: var(--mn-subtle); overflow-wrap: anywhere; }
+.row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 var(--mn-3); align-items: start; padding: 0 var(--mn-3); }
+.label { padding: calc((40px - var(--mn-line-body)) / 2) 0; color: var(--mn-note); overflow-wrap: anywhere; }
 .value { display: flex; gap: var(--mn-2); margin: 0; padding: calc((40px - var(--mn-line-body)) / 2) 0; }
 .icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--mn-faint); }
 .icon:empty { display: none; }
