@@ -15,7 +15,7 @@
 .places [aria-pressed="true"] { background: var(--mn-control); color: var(--mn-text); }
 .places button:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: 1px; }
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lane { --tone: var(--mn-accent); position: relative; height: 4px; border-radius: var(--mn-r-full); background: var(--mn-control-hover); }
+.lane { --tone: var(--mn-subtle); position: relative; height: 4px; border-radius: var(--mn-r-full); background: var(--mn-control-hover); }
 [data-state="near"] .lane { --tone: var(--mn-data-3); }
 [data-state="over"] .lane { --tone: var(--mn-danger); }
 .lane i { display: block; height: 100%; border-radius: inherit; background: var(--tone); transform-origin: left; transition: scale var(--mn-base) var(--mn-ease), background-color var(--mn-base) var(--mn-ease); }

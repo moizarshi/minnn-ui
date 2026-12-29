@@ -1,5 +1,5 @@
 .root { display: grid; min-width: 0; margin: calc(var(--mn-2) * -1); padding: 0; list-style: none; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
-.root > li { --side: var(--mn-data-1); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--mn-3); padding: var(--mn-2); border-radius: var(--mn-r-card); transition: background-color var(--mn-fast) var(--mn-ease); }
+.root > li { --side: var(--mn-subtle); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--mn-3); padding: var(--mn-2); border-radius: var(--mn-r-card); transition: background-color var(--mn-fast) var(--mn-ease); }
 @media (hover: hover) { .root > li:hover { background: var(--mn-control); } }
 .root > [data-state="short"] { --side: var(--mn-data-3); }
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

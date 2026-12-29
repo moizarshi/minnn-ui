@@ -1,6 +1,6 @@
 .root { min-width: 0; margin: 0 calc(var(--mn-2) * -1); padding: 0; list-style: none; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
 .row { display: flex; align-items: center; gap: var(--mn-3); min-height: 52px; padding: var(--mn-1) var(--mn-2); box-sizing: border-box; border-radius: var(--mn-r-card); transition: background-color var(--mn-base) var(--mn-ease); }
-.row[data-new] { background: color-mix(in srgb, var(--mn-accent) 10%, transparent); }
+.row[data-new] { background: color-mix(in srgb, var(--mn-text) 7%, transparent); }
 @media (hover: hover) { .row:not([data-new]):hover { background: var(--mn-control); } }
 .icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: var(--mn-r-inner); background: var(--mn-control); }
 .icon > svg { width: var(--mn-icon-lead); height: var(--mn-icon-lead); }

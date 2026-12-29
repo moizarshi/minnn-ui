@@ -4,7 +4,7 @@
 /* Empties from the right as the days go */
 .track { height: 4px; border-radius: var(--mn-r-full); overflow: hidden; background: var(--mn-track); }
 .time[data-over] .track { background: var(--mn-hatch); }
-.track > span { display: block; height: 100%; border-radius: inherit; background: var(--mn-accent); transform-origin: 0 0; transition: scale var(--mn-slow) var(--mn-ease); }
+.track > span { display: block; height: 100%; border-radius: inherit; background: var(--mn-subtle); transform-origin: 0 0; transition: scale var(--mn-slow) var(--mn-ease); }
 .resend { width: 80px; }
 .off { color: var(--mn-subtle); }
 @media (forced-colors: active) { .track { border: 1px solid CanvasText; } .track > span { background: Highlight; } }

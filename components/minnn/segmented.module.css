@@ -45,6 +45,8 @@
 }
 .face svg { width: var(--mn-icon); height: var(--mn-icon); stroke-width: var(--mn-icon-stroke); }
 .sm .face { padding: 0 var(--mn-2); }
+/* Its width is given, so the words may use all of it when it is narrow */
+.wide .face { padding: 0; }
 .pair { display: flex; align-items: center; gap: var(--mn-2); }
 
 @media (hover: hover) { .option:hover .face { color: var(--mn-text); } }
