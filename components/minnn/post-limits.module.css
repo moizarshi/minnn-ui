@@ -3,7 +3,7 @@
 .head label { color: var(--mn-text); }
 .head [data-bad] { color: var(--mn-danger); }
 .field { display: grid; border-radius: var(--mn-r-card); background: var(--mn-field); box-shadow: inset 0 0 0 1px var(--mn-line-strong); transition: box-shadow var(--mn-fast) var(--mn-ease); }
-.field:focus-within { box-shadow: inset 0 0 0 1px var(--mn-accent), var(--mn-halo); }
+.field:focus-within { box-shadow: inset 0 0 0 1px var(--mn-faint), var(--mn-halo); }
 .field > * { grid-area: 1 / 1; box-sizing: border-box; min-height: 104px; margin: 0; padding: var(--mn-3); border: 0; font: inherit; letter-spacing: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .under { color: transparent; pointer-events: none; }
 .under mark { border-radius: 4px; background: color-mix(in oklab, var(--mn-danger) 20%, transparent); color: transparent; }

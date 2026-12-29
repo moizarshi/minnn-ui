@@ -36,7 +36,7 @@
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
-  caret-color: var(--mn-accent);
+  caret-color: var(--mn-text);
 }
 .stack { position: relative; display: flex; flex: 1; min-width: 0; height: 100%; }
 .input::placeholder { color: var(--mn-subtle); opacity: 1; }
@@ -50,7 +50,7 @@
   .field:hover { --ring: var(--edge-hover, color-mix(in srgb, var(--mn-text) 40%, transparent)); }
 }
 .field[data-invalid] { --ring: var(--mn-danger); }
-.field:has(.input:focus) { box-shadow: var(--focus, inset 0 0 0 1px var(--mn-accent), var(--mn-dip), var(--mn-halo)); }
+.field:has(.input:focus) { box-shadow: var(--focus, inset 0 0 0 1px var(--mn-faint), var(--mn-dip), var(--mn-halo)); }
 .field[data-invalid]:has(.input:focus) { box-shadow: inset 0 0 0 1px var(--mn-danger), var(--mn-dip), var(--mn-halo-danger); }
 .field:has(.input:focus) .side { color: var(--mn-muted); }
 .field:has(.input:disabled) { --ring: transparent; background: var(--mn-sunken); cursor: not-allowed; }

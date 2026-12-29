@@ -1,13 +1,14 @@
-.root { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mn-2); width: fit-content; max-width: 100%; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
+/* --on is solid, so the bridge between two days shows no seam */
+.root { --on: color-mix(in srgb, var(--mn-text) 30%, var(--mn-field)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mn-2); width: fit-content; max-width: 100%; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); }
 .days { display: flex; gap: var(--mn-1); touch-action: pan-y; }
 .days button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; flex: 0 1 36px; min-width: 0; width: 36px; height: 36px; border-radius: var(--mn-r-inner); background: var(--mn-control); color: var(--mn-muted); user-select: none; transition: background-color var(--mn-fast) var(--mn-ease), color var(--mn-fast) var(--mn-ease); }
 .days button > span { position: relative; z-index: 1; display: block; transition: scale var(--mn-base) var(--mn-ease-spring); }
 .days button:active > span { scale: 0.86; }
-.days button::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--mn-primary); opacity: 0; scale: 0.6; transition: opacity var(--mn-fast) ease-out, scale var(--mn-base) var(--mn-ease); }
-.days [aria-pressed="true"] { color: var(--mn-on-primary); }
+.days button::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--on); opacity: 0; scale: 0.6; transition: opacity var(--mn-fast) ease-out, scale var(--mn-base) var(--mn-ease); }
+.days [aria-pressed="true"] { color: var(--mn-text); }
 .days [aria-pressed="true"]::before { opacity: 1; scale: 1; }
 /* The bridge to the next day grows out of this one */
-.days button::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 8px); width: 20px; background: var(--mn-primary); scale: 0 1; transform-origin: left; opacity: 0; transition: scale var(--mn-base) var(--mn-ease), opacity 0s var(--mn-fast); }
+.days button::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% - 8px); width: 20px; background: var(--on); scale: 0 1; transform-origin: left; opacity: 0; transition: scale var(--mn-base) var(--mn-ease), opacity 0s var(--mn-fast); }
 .days button:last-child::after { content: none; }
 .days [data-joins]::after { scale: 1; opacity: 1; transition: scale var(--mn-base) var(--mn-ease) 40ms, opacity 0s; }
 .days button:focus-visible { z-index: 2; outline: 2px solid var(--mn-focus); outline-offset: 2px; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { cx } from "@/lib/minnn/cx";
 import { CopyButton } from "./copy-button";
 import styles from "./copy-field.module.css";
 import { TextField, type FieldProps } from "./text-field";
@@ -32,7 +33,7 @@ export function CopyField({ value, className, ...props }: CopyFieldProps) {
     <TextField
       {...props}
       ref={input}
-      className={className}
+      className={cx(styles.root, className)}
       readOnly
       value={value}
       data-copied={on || undefined}

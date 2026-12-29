@@ -30,7 +30,7 @@
   transition: height var(--mn-base) var(--mn-ease), background-color var(--mn-fast) var(--mn-ease);
 }
 /* Both move by transform alone, so a drag never makes the page lay itself out again */
-.fill { position: relative; display: block; width: calc(100% - var(--thumb)); height: 100%; background: var(--mn-accent); }
+.fill { position: relative; display: block; width: calc(100% - var(--thumb)); height: 100%; background: var(--mn-subtle); }
 .fill::before { content: ""; position: absolute; inset: 0 100% 0 auto; width: var(--thumb); background: inherit; }
 .rail { flex: none; width: calc(100% - var(--thumb)); }
 .thumb {
@@ -38,8 +38,8 @@
   width: var(--thumb);
   height: var(--thumb);
   border-radius: var(--mn-r-full);
-  background: #ffffff;
-  box-shadow: var(--mn-knob);
+  background: var(--mn-grip);
+  box-shadow: inset 0 0 0 2px var(--mn-grip-edge), var(--mn-knob);
   transition: scale var(--mn-base) var(--mn-ease-spring);
 }
 
@@ -56,8 +56,8 @@
 .root:has(.input:disabled) { color: var(--mn-subtle); }
 .input:disabled { cursor: not-allowed; }
 .input:disabled ~ .track { background: var(--mn-sunken); }
-.input:disabled ~ .track .fill { background: color-mix(in srgb, var(--mn-accent) 40%, var(--mn-sunken)); }
-.input:disabled ~ .clip .thumb { background: color-mix(in srgb, #ffffff 50%, var(--mn-track)); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
+.input:disabled ~ .track .fill { background: color-mix(in srgb, var(--mn-subtle) 40%, var(--mn-sunken)); }
+.input:disabled ~ .clip .thumb { background: var(--mn-grip-off); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
 /* On a scale: the colours run the whole way, faded past the knob */
 .slider .track[data-scale] { position: relative; height: 8px; background: none; }
 .track[data-scale]::before { content: ""; position: absolute; inset: 0; background: var(--scale); opacity: 0.36; }

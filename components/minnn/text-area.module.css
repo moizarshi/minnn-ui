@@ -9,7 +9,7 @@
   outline: 0;
   background: var(--mn-field);
   box-shadow: inset 0 0 0 1px var(--ring, var(--mn-line-strong)), var(--mn-dip);
-  caret-color: var(--mn-accent);
+  caret-color: var(--mn-text);
   color: inherit;
   field-sizing: content;
   font: inherit;
@@ -23,7 +23,7 @@
 .area::placeholder { color: var(--mn-subtle); opacity: 1; }
 @media (hover: hover) { .area:hover { --ring: color-mix(in srgb, var(--mn-text) 40%, transparent); } }
 .area[aria-invalid="true"] { --ring: var(--mn-danger); }
-.area:focus { box-shadow: inset 0 0 0 1px var(--mn-accent), var(--mn-dip), var(--mn-halo); }
+.area:focus { box-shadow: inset 0 0 0 1px var(--mn-faint), var(--mn-dip), var(--mn-halo); }
 .area[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1px var(--mn-danger), var(--mn-dip), var(--mn-halo-danger); }
 .area:disabled { --ring: transparent; background: var(--mn-sunken); color: var(--mn-subtle); cursor: not-allowed; }
 

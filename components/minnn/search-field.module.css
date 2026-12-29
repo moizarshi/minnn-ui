@@ -2,7 +2,7 @@
 .root {
   --edge: var(--mn-line-strong);
   --edge-hover: color-mix(in srgb, var(--mn-text) 40%, transparent);
-  --focus: inset 0 0 0 1px var(--mn-accent), 0 0 0 3px color-mix(in srgb, var(--mn-accent) 14%, transparent);
+  --focus: inset 0 0 0 1px var(--mn-faint), 0 0 0 3px color-mix(in srgb, var(--mn-faint) 14%, transparent);
 }
 .root input { appearance: none; text-overflow: ellipsis; }
 .root input::-webkit-search-cancel-button { display: none; }

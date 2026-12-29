@@ -34,6 +34,9 @@
   --mn-well: inset 0 1px 2px rgb(16 48 38 / 0.1); /* tracks, set into the surface */
   --mn-dip: inset 0 1px 1px rgb(16 48 38 / 0.05); /* fields, only just */
   --mn-knob: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.2); /* what you drag */
+  --mn-grip: #ffffff; /* the knob of a slider, its edge, and the knob when it is locked */
+  --mn-grip-edge: transparent;
+  --mn-grip-off: #e4e8e6;
   --mn-key: 0 0 0 1px rgb(16 48 38 / 0.1), 0 1px 0 1px rgb(16 48 38 / 0.14); /* a key, thicker below */
   --mn-float: 0 0 0 1px rgb(16 48 38 / 0.07), 0 1px 1px rgb(16 48 38 / 0.05), 0 4px 8px -2px rgb(16 48 38 / 0.06), 0 16px 32px -8px rgb(16 48 38 / 0.12); /* messages that float over the page */
 
@@ -79,7 +82,7 @@
   /* Fine diagonal lines in the colour of the words around them. For what is spare, saved or left out */
   --mn-hatch: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 36%, transparent) 0 1px, transparent 1px 5px);
   --mn-focus: #46514c;
-  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-accent) 20%, transparent); /* around the field you type in */
+  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-faint) 20%, transparent); /* around the field you type in. Grey, like its edge: green is for what is on or picked */
   --mn-halo-danger: 0 0 0 3px color-mix(in srgb, var(--mn-danger) 16%, transparent);
   --mn-shine-rest: #46514c; /* words while work goes on, and the light that passes through them */
   --mn-shine: #b4c2bb;
@@ -182,6 +185,9 @@
   --mn-well: inset 0 1px 2px rgb(0 0 0 / 0.28);
   --mn-dip: inset 0 1px 1px rgb(0 0 0 / 0.16);
   --mn-knob: 0 0 0 1px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.2), 0 2px 4px -1px rgb(0 0 0 / 0.4);
+  --mn-grip: #3c3c3c;
+  --mn-grip-edge: #626262;
+  --mn-grip-off: #333333;
   --mn-key: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 0 1px rgb(0 0 0 / 0.48);
   --mn-float: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05), 0 4px 8px -2px rgb(0 0 0 / 0.3), 0 16px 32px -8px rgb(0 0 0 / 0.56); /* messages that float over the page */
 
@@ -218,7 +224,7 @@
   --mn-data-3: #d08a2a;
   --mn-data-4: #d79fd8;
   --mn-focus: #b4b4b4;
-  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-accent) 28%, transparent);
+  --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-faint) 20%, transparent);
   --mn-halo-danger: 0 0 0 3px color-mix(in srgb, var(--mn-danger) 18%, transparent);
   --mn-shine-rest: #949494;
   --mn-shine: #ffffff;
