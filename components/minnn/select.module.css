@@ -39,7 +39,7 @@
 .check { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .chevron { color: var(--mn-muted); transition: rotate var(--mn-base) var(--mn-ease); }
 .trigger[aria-expanded="true"] .chevron { rotate: 180deg; }
-.check { color: var(--mn-success); stroke-dasharray: 16; animation: draw 240ms cubic-bezier(0.5, 0, 0.2, 1) 60ms backwards; }
+.check { color: var(--mn-text); stroke-dasharray: 16; animation: draw 240ms cubic-bezier(0.5, 0, 0.2, 1) 60ms backwards; }
 @keyframes draw { from { stroke-dashoffset: 16; } }
 @media (prefers-reduced-motion: reduce) { .check { animation: none; } }
 
@@ -74,6 +74,8 @@
 .option .icon,
 .check { margin: calc((var(--mn-line-body) - var(--mn-icon)) / 2) 0; }
 .words { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rest { color: var(--mn-muted); }
+.typed { color: var(--mn-text); font-weight: var(--mn-weight-medium); }
 .description { color: var(--mn-muted); font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); }
 .empty { padding: var(--mn-2); color: var(--mn-subtle); overflow-wrap: anywhere; }
 .option[aria-disabled] { opacity: 0.45; cursor: not-allowed; }

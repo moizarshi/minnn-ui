@@ -38,7 +38,7 @@
   --mn-grip-edge: transparent;
   --mn-grip-off: #e4e8e6;
   --mn-key: 0 0 0 1px rgb(16 48 38 / 0.1), 0 1px 0 1px rgb(16 48 38 / 0.14); /* a key, thicker below */
-  --mn-float: 0 0 0 1px rgb(16 48 38 / 0.07), 0 1px 1px rgb(16 48 38 / 0.05), 0 4px 8px -2px rgb(16 48 38 / 0.06), 0 16px 32px -8px rgb(16 48 38 / 0.12); /* messages that float over the page */
+  --mn-float: 0 0 0 1px rgb(16 48 38 / 0.07), 0 2px 4px -1px rgb(16 48 38 / 0.03), 0 8px 16px -6px rgb(16 48 38 / 0.04), 0 24px 48px -16px rgb(16 48 38 / 0.1); /* messages that float over the page */
 
   /* The faces of isometric pictures, lit from the upper left */
   --mn-art-top: #ffffff;
@@ -189,7 +189,7 @@
   --mn-grip-edge: #626262;
   --mn-grip-off: #333333;
   --mn-key: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 0 1px rgb(0 0 0 / 0.48);
-  --mn-float: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05), 0 4px 8px -2px rgb(0 0 0 / 0.3), 0 16px 32px -8px rgb(0 0 0 / 0.56); /* messages that float over the page */
+  --mn-float: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px -12px rgb(0 0 0 / 0.24); /* messages that float over the page */
 
   /* The faces of isometric pictures, lit from the upper left */
   --mn-art-top: #5c5c5c;

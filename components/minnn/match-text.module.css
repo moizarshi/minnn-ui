@@ -1,6 +1,6 @@
 .root { overflow-wrap: anywhere; }
 /* Wider than the letters by a hair, without pushing them apart */
-.mark { border-radius: 4px; background: color-mix(in srgb, var(--mn-accent) 24%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--mn-accent) 24%, transparent); color: inherit; animation: ink var(--mn-base) var(--mn-ease); }
+.mark { border-radius: 4px; background: color-mix(in srgb, var(--mn-text) 20%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--mn-text) 20%, transparent); color: inherit; animation: ink var(--mn-base) var(--mn-ease); }
 @keyframes ink { from { background: transparent; box-shadow: 0 0 0 1px transparent; } }
 @media (forced-colors: active) { .mark { background: Mark; color: MarkText; } }
 @media (prefers-reduced-motion: reduce) { .mark { animation: none; } }

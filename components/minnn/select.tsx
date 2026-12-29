@@ -144,6 +144,8 @@ type ListProps = {
   close: () => void;
   /** Shown when there are no options. */
   empty?: ReactNode;
+  /** What has been typed so far. Those letters stand out, and the list resizes smoothly. */
+  wanted?: string;
 };
 
 const GAP = 4;
@@ -153,12 +155,22 @@ const TALLEST = 288;
 const WIDEST = 280;
 
 /** The list itself, for other fields that choose from one. */
-export function OptionList({ field, trigger, options, picked, active, setActive, pick, close, empty }: ListProps) {
+/** The letters typed so far stand out from the rest of the name. */
+function Typed({ text, wanted }: { text: string; wanted?: string }) {
+  if (!wanted) return text;
+  const at = text.toLowerCase().search(new RegExp(`(^|\\s)${wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  if (at < 0) return text;
+  const from = at + (/\s/.test(text[at]) ? 1 : 0);
+  return <span className={styles.rest}>{text.slice(0, from)}<b className={styles.typed}>{text.slice(from, from + wanted.length)}</b>{text.slice(from + wanted.length)}</span>;
+}
+
+export function OptionList({ field, trigger, options, picked, active, setActive, pick, close, empty, wanted }: ListProps) {
   const still = useReducedMotion();
   const list = useRef<HTMLDivElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
   const [place, setPlace] = useState<{ left: number; width: number; maxHeight: number; top?: number; bottom?: number; end: boolean }>();
   const [mark, setMark] = useState<{ y: number; height: number }>();
+  const [tall, setTall] = useState<number>();
 
   // Under the trigger, or above it when there is more room there.
   useLayoutEffect(() => {
@@ -178,6 +190,12 @@ export function OptionList({ field, trigger, options, picked, active, setActive,
       ...(up ? { bottom: innerHeight - box.top + GAP } : { top: box.bottom + GAP }),
     });
   }, [trigger]);
+
+  // While typing narrows the list, its edge follows in one smooth move
+  useLayoutEffect(() => {
+    const last = rows.current[options.length - 1];
+    if (wanted !== undefined && last) setTall(last.offsetTop + last.offsetHeight + GAP);
+  }, [wanted, place, options.length]);
 
   // One highlight that travels to the active row
   useLayoutEffect(() => {
@@ -215,9 +233,9 @@ export function OptionList({ field, trigger, options, picked, active, setActive,
       className={styles.list}
       style={{ left: place?.left, top: place?.top, bottom: place?.bottom, maxHeight: place?.maxHeight, width: place?.width ?? "max-content", transformOrigin: `${!place || place.width === trigger.current?.offsetWidth ? "50%" : place.end ? "100%" : "0%"} ${place?.bottom === undefined ? "0%" : "100%"}` }}
       initial={{ opacity: 0, scale: still ? 1 : 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
+      animate={{ opacity: 1, scale: 1, ...(tall && { height: tall }) }}
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
-      transition={{ ...press, opacity: fade }}
+      transition={{ ...press, opacity: fade, height: still ? { duration: 0 } : press }}
       onMouseDown={(event) => event.preventDefault()} // focus stays on the trigger
     >
       {mark && <motion.span className={styles.mark} initial={false} animate={mark} transition={still ? { duration: 0 } : press} aria-hidden="true" />}
@@ -235,7 +253,7 @@ export function OptionList({ field, trigger, options, picked, active, setActive,
         >
           {option.icon && <span className={styles.icon}>{option.icon}</span>}
           <span className={styles.words}>
-            <span>{option.label}</span>
+            <span><Typed text={option.label} wanted={wanted} /></span>
             {option.description && <span className={styles.description}>{option.description}</span>}
           </span>
           {i === picked && <svg className={styles.check} viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>}

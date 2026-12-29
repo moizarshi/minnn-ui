@@ -4,6 +4,8 @@
 
 - Updates to existing pieces
 
+- Updates to existing pieces
+
 - The font is now Inter. Load it in 400, 500 and 600
 - A calmer look: three text sizes, more room in cards and clearer steps in dark
 

@@ -7,7 +7,7 @@
 @keyframes turn { to { transform: rotate(270deg); } }
 .tick, .bad { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }
 [data-state="saved"] .tick, [data-state="failed"] .bad { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--mn-slow) var(--mn-ease) 100ms, opacity 1ms 100ms; }
-[data-state="saved"] .tick { stroke: var(--mn-success); }
+[data-state="saved"] .tick { stroke: var(--mn-text); }
 /* Room for the longer word, so nothing beside it moves */
 .says { display: grid; }
 .says > *, .says::after { grid-area: 1 / 1; }

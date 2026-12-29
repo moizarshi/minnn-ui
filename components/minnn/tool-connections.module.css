@@ -26,7 +26,7 @@
 .part { opacity: 0; transition: opacity var(--mn-base) var(--mn-ease); }
 .part[data-shown] { opacity: 1; }
 .on { display: flex; align-items: center; gap: var(--mn-1); color: var(--mn-subtle); transition: opacity var(--mn-fast) var(--mn-ease); }
-.on svg { width: var(--mn-icon); height: var(--mn-icon); fill: none; stroke: var(--mn-success); stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.on svg { width: var(--mn-icon); height: var(--mn-icon); fill: none; stroke: var(--mn-text); stroke-width: var(--mn-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
 .on path { stroke-dasharray: 1; animation: draw 280ms cubic-bezier(0.5, 0, 0.2, 1) 80ms backwards; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 .off { opacity: 0; transition: opacity var(--mn-fast) var(--mn-ease); }

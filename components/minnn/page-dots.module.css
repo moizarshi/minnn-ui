@@ -3,9 +3,9 @@
 .root button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; display: grid; place-items: center; height: 32px; padding: 0 4px; border-radius: var(--mn-r-inner); }
 .root button:focus-visible { outline: 2px solid var(--mn-focus); outline-offset: -4px; }
 .root span { position: relative; display: block; overflow: hidden; width: 8px; height: 8px; border-radius: 4px; background: var(--mn-track); transition: width 360ms var(--mn-ease), background-color var(--mn-base) var(--mn-ease); }
-.root [aria-selected="true"] span { width: 28px; background: var(--mn-accent); }
+.root [aria-selected="true"] span { width: 28px; background: var(--mn-subtle); }
 .root [aria-selected="true"]:has(i) span { background: var(--mn-track); }
-.root i { position: absolute; inset: 0; background: var(--mn-accent); transform-origin: left; animation: fill var(--seconds) linear both; }
+.root i { position: absolute; inset: 0; background: var(--mn-subtle); transform-origin: left; animation: fill var(--seconds) linear both; }
 @keyframes fill { from { scale: 0 1; } }
 .root[data-held] i { animation-play-state: paused; }
 @media (hover: hover) { .root button:hover:not([aria-selected="true"]) span { background: var(--mn-faint); } }
