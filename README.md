@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://minnn.site">
-    <img alt="Minnn UI: React components and blocks, in light and dark. Give your AI agent good taste, and a library to match." src="./.github/assets/banner-2.png" width="100%">
+    <img alt="Minnn UI: React components and blocks, in light and dark. Give your AI agent good taste, and a library to match." src="./.github/assets/banner-3.png" width="100%">
   </a>
 </p>
 
