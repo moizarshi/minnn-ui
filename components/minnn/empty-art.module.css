@@ -1,3 +1,14 @@
+/* Four materials: the plate stays quiet, the object stands out from it, paper is the lightest, and one part is green */
+.art {
+  --mn-art-top: #ffffff; --mn-art-left: #edf0ee; --mn-art-right: #d2d9d5; --mn-art-deep: #75827b; --mn-art-line: #93a099;
+  --mn-art-shade: rgb(16 41 31 / 0.18); --mn-art-paper: #ffffff; --mn-art-rule: #adb8b2; --mn-art-ink: #4b5a53; --mn-art-wire: #5f6d66;
+  --mn-art-plate: #dce2df; --mn-art-plate-left: #c9d1cd; --mn-art-plate-right: #b7c1bc; --mn-art-plate-line: #a3aea8;
+}
+:is(:global(.dark), :global([data-theme="dark"])) .art {
+  --mn-art-top: #969696; --mn-art-left: #6e6e6e; --mn-art-right: #4c4c4c; --mn-art-deep: #181818; --mn-art-line: #a3a3a3;
+  --mn-art-shade: rgb(0 0 0 / 0.44); --mn-art-paper: #cfcfcf; --mn-art-rule: #8a8a8a; --mn-art-ink: #3c3c3c; --mn-art-wire: #7a7a7a;
+  --mn-art-plate: #343434; --mn-art-plate-left: #292929; --mn-art-plate-right: #202020; --mn-art-plate-line: #4e4e4e;
+}
 .art { display: block; width: 224px; max-width: 100%; height: auto; overflow: visible; fill: none; }
 .art path { stroke: var(--mn-art-line); stroke-width: 0.6; stroke-linejoin: round; stroke-linecap: round; }
 .art :is(.wall, .rim) { fill: currentColor; stroke: currentColor; stroke-width: 0.4; }
@@ -12,32 +23,33 @@
 .deep { fill: var(--mn-art-deep); }
 
 /* Materials: the same faces in another set of colours */
-.g { --mn-art-top: color-mix(in srgb, var(--mn-accent) 68%, #ffffff); --mn-art-left: color-mix(in srgb, var(--mn-accent) 86%, #ffffff); --mn-art-right: var(--mn-accent); --mn-art-line: color-mix(in srgb, var(--mn-accent) 76%, #000000); }
+.plate { --mn-art-top: var(--mn-art-plate); --mn-art-left: var(--mn-art-plate-left); --mn-art-right: var(--mn-art-plate-right); --mn-art-line: var(--mn-art-plate-line); }
+.g { --mn-art-top: color-mix(in oklab, var(--mn-accent) 62%, #d8f5c8); --mn-art-left: color-mix(in oklab, var(--mn-accent) 92%, #d8f5c8); --mn-art-right: color-mix(in oklab, var(--mn-accent) 80%, #06281a); --mn-art-line: color-mix(in oklab, var(--mn-accent) 58%, #06281a); }
 .card { --mn-art-right: color-mix(in srgb, var(--mn-art-left) 90%, var(--mn-art-deep)); }
-.paper { --mn-art-left: color-mix(in srgb, var(--mn-art-top) 80%, var(--mn-art-line)); --mn-art-right: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); }
+.paper { --mn-art-top: var(--mn-art-paper); --mn-art-left: color-mix(in srgb, var(--mn-art-paper) 72%, var(--mn-art-rule)); --mn-art-right: color-mix(in srgb, var(--mn-art-paper) 94%, var(--mn-art-rule)); --mn-art-line: var(--mn-art-rule); }
 .lining { --mn-art-right: color-mix(in srgb, var(--mn-accent) 22%, var(--mn-art-left)); }
 .in { --mn-art-left: color-mix(in srgb, var(--mn-art-deep) 82%, #000000); --mn-art-right: var(--mn-art-deep); }
 
 .art .cast { fill: var(--mn-art-shade); stroke: none; }
 .art .sticker { fill: #ffffff; stroke: none; opacity: 0.92; }
-.art .label { fill: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); stroke: none; }
-.art .glass { fill: color-mix(in srgb, var(--mn-accent) 12%, var(--mn-art-top)); }
+.art .label { fill: var(--mn-art-paper); stroke: none; }
+.art .glass { fill: color-mix(in oklab, var(--mn-accent) 14%, var(--mn-art-paper)); }
 .art .gleam { fill: #ffffff; stroke: none; opacity: var(--mn-art-gleam); }
 .art .edge { fill: none; }
 .art .fine { stroke-width: 0.5; opacity: 0.7; }
 .art .rimlight { stroke: var(--mn-art-top); stroke-width: 0.8; }
 .art .ink { stroke-width: 0.9; }
-.art .bold { stroke: var(--mn-subtle); stroke-width: 1.8; }
-.art .big { stroke: var(--mn-subtle); stroke-width: 2.6; }
+.art .bold { stroke: var(--mn-art-ink); stroke-width: 1.8; }
+.art .big { stroke: var(--mn-art-ink); stroke-width: 2.6; }
 .art .groove { stroke-width: 0.9; opacity: 0.6; }
 .art .shine { stroke: #ffffff; stroke-width: 1; opacity: 0.7; }
-.art .perf { stroke: color-mix(in srgb, var(--mn-art-top) 92%, var(--mn-art-line)); stroke-width: 1.4; stroke-dasharray: 0 2.2; }
+.art .perf { stroke: color-mix(in srgb, var(--mn-art-paper) 94%, var(--mn-art-rule)); stroke-width: 1.4; stroke-dasharray: 0 2.2; }
 .art .under { fill: var(--mn-art-line); stroke-width: 1.2; }
 .art .past { fill: color-mix(in srgb, var(--mn-art-line) 30%, transparent); stroke: none; }
-.art .wire { stroke: var(--mn-subtle); stroke-width: 1.8; }
+.art .wire { stroke: var(--mn-art-wire); stroke-width: 1.8; }
 .art .rope { stroke: var(--mn-art-line); stroke-width: 3.4; }
 .art .ropeIn { stroke: var(--mn-art-top); stroke-width: 2.2; }
-.art .hole { fill: var(--mn-text); stroke: none; }
+.art .hole { fill: var(--mn-art-ink); stroke: none; }
 .dot { fill: var(--mn-art-line); }
 
 .lift { transition: translate var(--mn-slow) var(--mn-ease); }
