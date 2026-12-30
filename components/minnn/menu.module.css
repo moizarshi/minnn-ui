@@ -8,7 +8,7 @@
   max-width: calc(100vw - var(--mn-4));
   max-height: calc(100dvh - var(--mn-4));
   padding: var(--mn-1);
-  border-radius: var(--mn-r-card);
+  border-radius: var(--mn-r-card); /* the same as the highlight inside */
   outline: 0;
   background: var(--mn-raised);
   box-shadow: var(--mn-float);
@@ -22,7 +22,7 @@
   top: 0;
   right: var(--mn-1);
   left: var(--mn-1);
-  border-radius: var(--mn-r-inner);
+  border-radius: var(--mn-r-card);
   background: color-mix(in srgb, var(--mn-text) 8%, transparent);
   transition: background-color var(--mn-fast) var(--mn-ease);
 }

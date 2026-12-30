@@ -52,7 +52,7 @@
   scrollbar-width: thin;
   scrollbar-color: var(--mn-line-strong) transparent;
   padding: var(--mn-1);
-  border-radius: var(--mn-r-card);
+  border-radius: var(--mn-r-card); /* the same as the highlight inside */
   background: var(--mn-raised);
   box-shadow: var(--mn-float);
   color: var(--mn-text);
@@ -65,7 +65,7 @@
   top: 0;
   right: var(--mn-1);
   left: var(--mn-1);
-  border-radius: var(--mn-r-inner);
+  border-radius: var(--mn-r-card);
   background: color-mix(in srgb, var(--mn-text) 8%, transparent);
 }
 /* Room for the tick on every row, so the words sit the same whichever is picked */

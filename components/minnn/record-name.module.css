@@ -1,7 +1,7 @@
 .root { display: inline-flex; align-items: center; gap: var(--mn-2); min-width: 0; max-width: 100%; vertical-align: middle; border-radius: 4px; color: var(--mn-text); font: var(--mn-weight) var(--mn-text-body) / var(--mn-line-body) var(--mn-font); letter-spacing: var(--mn-tracking); text-decoration: none; }
 .mark { display: grid; flex: none; place-items: center; width: 20px; height: 20px; overflow: hidden; border-radius: 6px; background: oklch(52% 0.13 var(--hue)); box-shadow: var(--mn-cap); color: #ffffff; font-size: var(--mn-text-meta); line-height: var(--mn-line-meta); letter-spacing: 0; }
 .mark img { width: 100%; height: 100%; object-fit: cover; }
-.mark svg { width: 16px; height: 16px; stroke-width: var(--mn-icon-stroke); }
+.mark svg { width: var(--mn-icon); height: var(--mn-icon); stroke-width: var(--mn-icon-stroke); }
 /* Words beside it stand on the line of the name, not on that of the letter in its mark */
 .name { align-self: baseline; font-weight: var(--mn-weight-name); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color var(--mn-fast) var(--mn-ease); }
 a.root .name { text-decoration-color: var(--mn-line-strong); }

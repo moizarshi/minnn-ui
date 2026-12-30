@@ -75,6 +75,12 @@
   --mn-data-2: #3b78e0;
   --mn-data-3: #c77a12;
   --mn-data-4: #752c86;
+  /* Small icons that stand for a kind of thing. 1 looking up and the web, 2 files and reading, 3 time and plans, 4 money and goods, 5 people and messages. Never on words */
+  --mn-kind-1: #3b78e0;
+  --mn-kind-2: #a36a00;
+  --mn-kind-3: #6b45c6;
+  --mn-kind-4: #cc5226;
+  --mn-kind-5: #c2337a;
   /* From low to high, along the whole length. Only where a value sits on a scale */
   --mn-scale-warm: linear-gradient(90deg in oklab, #ef8f86, #ebb056 58%, #eac747);
   --mn-scale-blend: linear-gradient(90deg in oklab, #e8cd42, #a2bd8c 52%, #69afef);
@@ -140,11 +146,10 @@
   --mn-r-full: 999px;
   --mn-r-segment: calc(var(--mn-r-control) - var(--mn-1)); /* the part you chose follows the frame round it */
 
-  /* Icons: one thin line, two sizes. 16 in rows and controls, 18 in the menu and the bar of a page. The one
-     in front of a title or a row is 18 on a phone.
+  /* Icons: one thin line, one size, 18, wherever they stand.
      Beside text they sit in a 20px space, 8px from the words.
      faint when they only label, subtle inside a control, the text colour when they are the button */
-  --mn-icon: 16px;
+  --mn-icon: 18px;
   --mn-icon-lead: 18px;
   --mn-icon-bar: 18px;
   --mn-icon-stroke: 1; /* in real pixels, whatever size the icon was drawn at */
@@ -223,6 +228,11 @@
   --mn-data-2: #5a8fee;
   --mn-data-3: #d08a2a;
   --mn-data-4: #d79fd8;
+  --mn-kind-1: #5a8fee;
+  --mn-kind-2: #e5b567;
+  --mn-kind-3: #a98bf0;
+  --mn-kind-4: #f07a4a;
+  --mn-kind-5: #f28bb8;
   --mn-focus: #b4b4b4;
   --mn-halo: 0 0 0 3px color-mix(in srgb, var(--mn-faint) 20%, transparent);
   --mn-halo-danger: 0 0 0 3px color-mix(in srgb, var(--mn-danger) 18%, transparent);
@@ -252,7 +262,6 @@
     --mn-h-lg: 36px;
     --mn-r-control: 8px;
     --mn-r-inner: 6px;
-    --mn-icon-lead: 16px;
   }
 }
 
@@ -263,3 +272,11 @@
     --mn-slow: 0.01ms;
   }
 }
+
+/* data-mn-kind on a small icon gives it the colour of its kind, wherever it stands */
+[data-mn-kind][data-mn-kind="1"] { color: var(--mn-kind-1); }
+[data-mn-kind][data-mn-kind="2"] { color: var(--mn-kind-2); }
+[data-mn-kind][data-mn-kind="3"] { color: var(--mn-kind-3); }
+[data-mn-kind][data-mn-kind="4"] { color: var(--mn-kind-4); }
+[data-mn-kind][data-mn-kind="5"] { color: var(--mn-kind-5); }
+:is(:disabled, [aria-disabled="true"]) [data-mn-kind][data-mn-kind] { color: inherit; }
