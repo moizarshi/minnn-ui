@@ -273,7 +273,7 @@
   }
 }
 
-/* data-mn-kind on a small icon gives it the colour of its kind, wherever it stands */
+/* data-mn-kind on a small icon gives it the colour of its kind. The side navigation keeps its icons grey */
 [data-mn-kind][data-mn-kind="1"] { color: var(--mn-kind-1); }
 [data-mn-kind][data-mn-kind="2"] { color: var(--mn-kind-2); }
 [data-mn-kind][data-mn-kind="3"] { color: var(--mn-kind-3); }

@@ -172,7 +172,7 @@ Point Claude Code, Cursor, Codex or any MCP client at the minnn registry and ask
 | [Count badge](https://minnn.site/components/count-badge) | `count-badge` | A small count on a button or in line. |
 | [Dialog](https://minnn.site/components/dialog) | `dialog` | A question that waits for an answer, on the browser's own dialog. |
 | [Divider](https://minnn.site/components/divider) | `divider` | A line, with or without words in it. |
-| [Empty state](https://minnn.site/components/empty-state) | `empty-state` | An isometric picture, a few words and a way forward. |
+| [Empty state](https://minnn.site/components/empty-state) | `empty-state` | A line drawing, a few words and a way forward. |
 | [Keyboard key](https://minnn.site/components/kbd) | `kbd` | Keys to press, drawn as keys. |
 | [List row](https://minnn.site/components/list-row) | `list-row` | Rows with a lead, quiet notes, a hover highlight and an action. |
 | [Match text](https://minnn.site/components/match-text) | `match-text` | Marks what was searched for inside a text. |

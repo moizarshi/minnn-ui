@@ -795,7 +795,7 @@
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
-      "description": "An isometric picture, a few words and a way forward.",
+      "description": "A line drawing, a few words and a way forward.",
       "registryDependencies": [
         "@minnn/foundation"
       ],

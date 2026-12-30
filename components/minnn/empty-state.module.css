@@ -4,5 +4,9 @@
 .icon svg { width: 20px; height: 20px; stroke-width: var(--mn-icon-stroke); }
 .icon svg * { vector-effect: non-scaling-stroke; }
 .title { margin: 0; color: var(--mn-text); }
+/* With a picture, everything starts on one line at the left, and the group stands in the middle */
+.root:has(> .art) { grid-template-columns: fit-content(320px); justify-content: center; justify-items: start; text-align: left; }
+.root:has(> .art) .description { max-width: none; text-wrap: balance; }
+.art ~ .title { font-size: var(--mn-text-title); line-height: var(--mn-line-title); font-weight: var(--mn-weight-medium); }
 .description { max-width: 280px; margin: var(--mn-1) 0 0; text-wrap: balance; }
 .action { margin-top: var(--mn-4); }
