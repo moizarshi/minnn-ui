@@ -25,6 +25,23 @@
       ]
     },
     {
+      "name": "screen-guide",
+      "type": "registry:lib",
+      "title": "Screen guide",
+      "description": "Read this first when you build a screen, a dashboard or a settings page: how to choose a layout, keep it compact, use colour in exact spots, make every link work, and give each empty state its own picture.",
+      "files": [
+        {
+          "path": "lib/minnn/screen-guide.md",
+          "type": "registry:file",
+          "target": "lib/minnn/screen-guide.md"
+        }
+      ],
+      "categories": [
+        "foundation"
+      ],
+      "docs": "Building a screen? Read lib/minnn/screen-guide.md before you start, and go through its last section before you finish."
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "Motion",

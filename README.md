@@ -230,6 +230,7 @@ These come along by themselves when a component needs them.
 | Name | What it is |
 |---|---|
 | `foundation` | Colour, type, space, radius and motion variables. Import foundation.css once at the root of your app. |
+| `screen-guide` | Read this first when you build a screen, a dashboard or a settings page: how to choose a layout, keep it compact, use colour in exact spots, make every link work, and give each empty state its own picture. |
 | `motion` | The four springs and one fade every animated component uses. |
 | `rolling` | A figure whose digits roll when it changes. |
 | `typing` | Keeps a field to letters, digits, a number or money, typed or pasted. |

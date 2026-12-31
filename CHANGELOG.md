@@ -2,6 +2,8 @@
 
 ## 31 December 2026
 
+- New: Screen guide
+
 - Updates to existing pieces
 
 ## 30 December 2026
