@@ -1,5 +1,9 @@
 # Changelog
 
+## 31 December 2026
+
+- Updates to existing pieces
+
 ## 30 December 2026
 
 - Updates to existing pieces

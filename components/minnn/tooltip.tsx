@@ -113,6 +113,9 @@ function Trigger({ text, shortcut, side, disabled, children }: Omit<TooltipProps
     if (active) group.update({ id, text, shortcut });
   }, [text, shortcut]);
 
+  // Closes too when it stops being needed, such as after a press that shows the same words
+  useEffect(() => { if (disabled && active) group.hide(); }, [disabled, active]);
+
   return cloneElement(children, {
     "aria-describedby": active ? [own["aria-describedby"], id].filter(Boolean).join(" ") : own["aria-describedby"],
     onPointerEnter(event) {
