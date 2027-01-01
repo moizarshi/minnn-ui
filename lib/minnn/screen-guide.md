@@ -39,6 +39,7 @@ What the person you work for asks for always comes first.
 
 - What looks like a link is a link. Names, people, dates and counts lead to what they name.
 - Every button does something. Filters can be cleared, titles sort, search finds, and previous and next stop at the ends.
+- Ask once more in a dialog before something important goes away: a person, a task, a file, or all settings at once. Say what goes and what stays, name the button after what it does, and start on Cancel. Small things that are easy to bring back only need Undo.
 - Give the main actions keys, and let the arrow keys move through lists.
 
 ## 7. Every state

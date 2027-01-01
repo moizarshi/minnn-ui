@@ -1,5 +1,9 @@
 # Changelog
 
+## 1 January 2027
+
+- Updates to existing pieces
+
 ## 31 December 2026
 
 - New: Screen guide
